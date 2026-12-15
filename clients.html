@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Fiches Clients</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .clients-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .client-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .client-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .client-name {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.98rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .client-info {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 6px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .client-info strong {
+      color: var(--text);
+    }
+
+    .sub-history {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+      margin-top: 8px;
+      font-size: 0.8rem;
+    }
+
+    .sub-history-title {
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 4px;
+    }
+
+    .quick-forms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .mini-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 10px;
+    }
+
+    .mini-box .field {
+      margin-bottom: 7px;
+    }
+
+    .mini-box input, .mini-box select {
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .card-footer-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — FICHES CLIENTS</h1>
+        <p>Particuliers • Grossistes • Revendeurs • Partenaires commerciaux • Commandes & paiements</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine</a>
+        <a href="commandes.html" class="btn-link">📦 Commandes</a>
+        <a href="stock.html" class="btn-link">📊 Stock</a>
+        <a href="production.html" class="btn-link">🧵 Production</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total fiches clients</div>
+        <div class="stat-value" id="statClientsCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Grossistes & Revendeurs</div>
+        <div class="stat-value" id="statProCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Partenaires commerciaux</div>
+        <div class="stat-value" id="statPartnersCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Solde global à encaisser</div>
+        <div class="stat-value" id="statTotalBalance">0 FCFA</div>
+      </div>
+    </section>
+
+    <div id="feedbackMsg" class="msg hidden"></div>
+
+    <!-- CREATION FICHE CLIENT -->
+    <section class="panel">
+      <div class="panel-title">Créer une fiche client</div>
+      <form id="clientForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="clientFullName">Nom et prénom</label>
+            <input type="text" id="clientFullName" placeholder="Ex. Mensah Koffi" required />
+          </div>
+          <div class="field">
+            <label for="clientPhone">Téléphone</label>
+            <input type="tel" id="clientPhone" placeholder="Ex. +229 01 97 00 00 00" required />
+          </div>
+          <div class="field">
+            <label for="clientEmail">Adresse électronique</label>
+            <input type="email" id="clientEmail" placeholder="Ex. client@exemple.com" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="clientCountry">Pays</label>
+            <input type="text" id="clientCountry" placeholder="Ex. Bénin" required />
+          </div>
+          <div class="field">
+            <label for="clientCity">Ville</label>
+            <input type="text" id="clientCity" placeholder="Ex. Cotonou / Porto-Novo" required />
+          </div>
+          <div class="field">
+            <label for="clientType">Type de client</label>
+            <select id="clientType">
+              <option value="Client particulier">Client particulier</option>
+              <option value="Grossiste">Grossiste</option>
+              <option value="Revendeur">Revendeur</option>
+              <option value="Partenaire commercial">Partenaire commercial</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="clientAddress">Adresse de livraison</label>
+            <input type="text" id="clientAddress" placeholder="Quartier, rue, repère ou point de retrait" required />
+          </div>
+          <div class="field">
+            <label for="clientInitialBalance">Solde initial éventuel (FCFA)</label>
+            <input type="number" id="clientInitialBalance" min="0" value="0" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="clientNotes">Observations</label>
+          <textarea id="clientNotes" placeholder="Préférences de livraison, conditions particulières, notes..."></textarea>
+        </div>
+
+        <button type="submit" class="primary">Enregistrer la fiche client</button>
+      </form>
+    </section>
+
+    <!-- RECHERCHE ET LISTE CLIENTS -->
+    <section class="panel">
+      <div class="panel-title">Répertoire clients & suivi</div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="searchClient">Recherche (nom, téléphone, pays, ville, e-mail)</label>
+          <input type="text" id="searchClient" placeholder="Ex. Koffi, Bénin, +229..." />
+        </div>
+        <div class="field">
+          <label for="filterClientType">Filtrer par catégorie</label>
+          <select id="filterClientType">
+            <option value="ALL">Toutes les catégories</option>
+            <option value="Client particulier">Client particulier</option>
+            <option value="Grossiste">Grossiste</option>
+            <option value="Revendeur">Revendeur</option>
+            <option value="Partenaire commercial">Partenaire commercial</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="clients-list" id="clientsList"></div>
+    </section>
+  </div>
+
+  <script>
+    const CLIENTS_KEY = "tallors_afrique_clients_v1";
+    const ORDERS_KEY = "tallors_afrique_commandes_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+
+    let clients = JSON.parse(localStorage.getItem(CLIENTS_KEY) || "[]");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    function formatMoney(n) {
+      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showMsg(text) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = "msg success";
+      feedbackMsg.classList.remove("hidden");
+      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+    }
+
+    function saveClients() {
+      localStorage.setItem(CLIENTS_KEY, JSON.stringify(clients));
+      renderAll();
+    }
+
+    function getOrdersFromCommandesModule() {
+      try {
+        return JSON.parse(localStorage.getItem(ORDERS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    document.getElementById("clientForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const initBal = Math.max(0, Number(document.getElementById("clientInitialBalance").value) || 0);
+      const newClient = {
+        id: "CLT-" + Math.floor(1000 + Math.random() * 9000),
+        fullName: document.getElementById("clientFullName").value.trim(),
+        phone: document.getElementById("clientPhone").value.trim(),
+        email: document.getElementById("clientEmail").value.trim() || "—",
+        country: document.getElementById("clientCountry").value.trim(),
+        city: document.getElementById("clientCity").value.trim(),
+        address: document.getElementById("clientAddress").value.trim(),
+        type: document.getElementById("clientType").value,
+        balance: initBal,
+        notes: document.getElementById("clientNotes").value.trim() || "—",
+        ordersHistory: [],
+        paymentsHistory: []
+      };
+
+      clients.unshift(newClient);
+      saveClients();
+      document.getElementById("clientForm").reset();
+      showMsg(`Fiche client créée : ${newClient.fullName} (${newClient.id}).`);
+    });
+
+    document.getElementById("clientsList").addEventListener("click", (e) => {
+      const card = e.target.closest(".client-card");
+      if (!card) return;
+      const idx = clients.findIndex((c) => c.id === card.dataset.id);
+      if (idx === -1) return;
+      const client = clients[idx];
+
+      if (e.target.classList.contains("add-order-btn")) {
+        const ref = card.querySelector(".mini-order-ref").value.trim() || ("CMD-" + Math.floor(100 + Math.random() * 900));
+        const amt = Math.max(0, Number(card.querySelector(".mini-order-amt").value) || 0);
+        const dateStr = new Date().toISOString().split("T")[0];
+        client.ordersHistory.unshift({ ref, amount: amt, date: dateStr });
+        client.balance = (Number(client.balance) || 0) + amt;
+        saveClients();
+        showMsg(`Commande ${ref} ajoutée à l'historique de ${client.fullName}.`);
+      }
+
+      if (e.target.classList.contains("add-pay-btn")) {
+        const amt = Math.max(0, Number(card.querySelector(".mini-pay-amt").value) || 0);
+        const method = card.querySelector(".mini-pay-method").value;
+        const dateStr = new Date().toISOString().split("T")[0];
+        if (amt <= 0) return;
+        client.paymentsHistory.unshift({ amount: amt, method, date: dateStr });
+        client.balance = Math.max(0, (Number(client.balance) || 0) - amt);
+        saveClients();
+        showMsg(`Paiement de ${formatMoney(amt)} enregistré pour ${client.fullName}.`);
+      }
+
+      if (e.target.classList.contains("del-client-btn")) {
+        clients.splice(idx, 1);
+        saveClients();
+        showMsg("Fiche client supprimée.");
+      }
+    });
+
+    function renderAll() {
+      const q = document.getElementById("searchClient").value.trim().toLowerCase();
+      const fType = document.getElementById("filterClientType").value;
+      const allOrders = getOrdersFromCommandesModule();
+
+      document.getElementById("statClientsCount").textContent = clients.length;
+      document.getElementById("statProCount").textContent = clients.filter(
+        (c) => c.type === "Grossiste" || c.type === "Revendeur"
+      ).length;
+      document.getElementById("statPartnersCount").textContent = clients.filter(
+        (c) => c.type === "Partenaire commercial"
+      ).length;
+      document.getElementById("statTotalBalance").textContent = formatMoney(
+        clients.reduce((s, c) => s + (Number(c.balance) || 0), 0)
+      );
+
+      const listEl = document.getElementById("clientsList");
+      const filtered = clients.filter((c) => {
+        if (fType !== "ALL" && c.type !== fType) return false;
+        if (!q) return true;
+        const blob = `${c.id} ${c.fullName} ${c.phone} ${c.email} ${c.country} ${c.city} ${c.type}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="hint">Aucune fiche client trouvée.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((c) => {
+        const linkedOrders = allOrders.filter(
+          (o) => (o.clientId || "").toLowerCase().includes(c.id.toLowerCase()) ||
+                 (o.clientId || "").toLowerCase().includes(c.fullName.toLowerCase())
+        );
+
+        const localOrdersText = (c.ordersHistory || []).map(
+          (o) => `${o.ref} (${o.date}) : ${formatMoney(o.amount)}`
+        );
+        const syncedOrdersText = linkedOrders.map(
+          (o) => `${o.orderNumber} (${o.orderDate}) : ${formatMoney(o.total)} [${o.status}]`
+        );
+        const combinedOrders = [...localOrdersText, ...syncedOrdersText];
+
+        const paymentsText = (c.paymentsHistory || []).map(
+          (p) => `${p.date} — ${formatMoney(p.amount)} (${p.method})`
+        );
+
+        return `
+          <article class="client-card" data-id="${c.id}">
+            <div class="client-top">
+              <div>
+                <span class="client-name">${c.fullName}</span>
+                <span class="badge">${c.id}</span>
+                <span class="badge">${c.type}</span>
+              </div>
+              <span class="badge">Solde : ${formatMoney(c.balance)}</span>
+            </div>
+
+            <div class="client-info">
+              <div><strong>Téléphone :</strong> ${c.phone}</div>
+              <div><strong>E-mail :</strong> ${c.email}</div>
+              <div><strong>Pays / Ville :</strong> ${c.country} — ${c.city}</div>
+              <div><strong>Adresse livraison :</strong> ${c.address}</div>
+              <div style="grid-column: 1 / -1;"><strong>Observations :</strong> ${c.notes}</div>
+            </div>
+
+            <div class="sub-history">
+              <div class="sub-history-title">Historique des commandes</div>
+              <div>${combinedOrders.length ? combinedOrders.join(" • ") : "<span class='hint'>Aucune commande enregistrée.</span>"}</div>
+            </div>
+
+            <div class="sub-history">
+              <div class="sub-history-title">Historique des paiements</div>
+              <div>${paymentsText.length ? paymentsText.join(" • ") : "<span class='hint'>Aucun paiement enregistré.</span>"}</div>
+            </div>
+
+            <div class="quick-forms">
+              <div class="mini-box">
+                <div class="sub-history-title">Ajouter une commande au client</div>
+                <div class="field">
+                  <input type="text" class="mini-order-ref" placeholder="N° commande (ex. CMD-...)" />
+                </div>
+                <div class="field">
+                  <input type="number" class="mini-order-amt" min="0" placeholder="Montant (FCFA)" />
+                </div>
+                <button type="button" class="add-order-btn">+ Ajouter commande</button>
+              </div>
+
+              <div class="mini-box">
+                <div class="sub-history-title">Enregistrer un paiement</div>
+                <div class="field">
+                  <input type="number" class="mini-pay-amt" min="1" placeholder="Montant reçu (FCFA)" />
+                </div>
+                <div class="field">
+                  <select class="mini-pay-method">
+                    <option value="Mobile Money">Mobile Money</option>
+                    <option value="Compte bancaire">Compte bancaire</option>
+                    <option value="Virement">Virement</option>
+                    <option value="Espèces">Espèces</option>
+                    <option value="Autre moyen autorisé">Autre moyen autorisé</option>
+                  </select>
+                </div>
+                <button type="button" class="add-pay-btn">+ Enregistrer paiement</button>
+              </div>
+            </div>
+
+               <div class="card-footer-actions">
+              <button type="button" class="danger del-client-btn">Supprimer la fiche</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("searchClient").addEventListener("input", renderAll);
+    document.getElementById("filterClientType").addEventListener("change", renderAll);
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
