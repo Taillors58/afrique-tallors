@@ -434,10 +434,17 @@
     </section>
   </div>
 
-  <script>
+    <script type="module">
+    import {
+      saveModuleCloud,
+      loadModuleCloudOnce,
+      subscribeModuleCloud
+    } from "./cloud-sync.js";
+
     const CLIENTS_KEY = "tallors_afrique_clients_v1";
     const ORDERS_KEY = "tallors_afrique_commandes_v1";
     const THEME_KEY = "tallors_afrique_theme_v1";
+    const MODULE_NAME = "clients";
 
     let clients = JSON.parse(localStorage.getItem(CLIENTS_KEY) || "[]");
     const feedbackMsg = document.getElementById("feedbackMsg");
@@ -453,9 +460,14 @@
       setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
     }
 
-    function saveClients() {
+    async function saveClients() {
       localStorage.setItem(CLIENTS_KEY, JSON.stringify(clients));
       renderAll();
+      try {
+        await saveModuleCloud(MODULE_NAME, clients);
+      } catch (err) {
+        console.error("Erreur sync cloud clients :", err);
+      }
     }
 
     function getOrdersFromCommandesModule() {
@@ -466,7 +478,7 @@
       }
     }
 
-    document.getElementById("clientForm").addEventListener("submit", (e) => {
+    document.getElementById("clientForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const initBal = Math.max(0, Number(document.getElementById("clientInitialBalance").value) || 0);
       const newClient = {
@@ -485,12 +497,12 @@
       };
 
       clients.unshift(newClient);
-      saveClients();
+      await saveClients();
       document.getElementById("clientForm").reset();
-      showMsg(`Fiche client créée : ${newClient.fullName} (${newClient.id}).`);
+      showMsg(`Fiche client créée et synchronisée : ${newClient.fullName} (${newClient.id}).`);
     });
 
-    document.getElementById("clientsList").addEventListener("click", (e) => {
+    document.getElementById("clientsList").addEventListener("click", async (e) => {
       const card = e.target.closest(".client-card");
       if (!card) return;
       const idx = clients.findIndex((c) => c.id === card.dataset.id);
@@ -503,7 +515,7 @@
         const dateStr = new Date().toISOString().split("T")[0];
         client.ordersHistory.unshift({ ref, amount: amt, date: dateStr });
         client.balance = (Number(client.balance) || 0) + amt;
-        saveClients();
+        await saveClients();
         showMsg(`Commande ${ref} ajoutée à l'historique de ${client.fullName}.`);
       }
 
@@ -514,13 +526,13 @@
         if (amt <= 0) return;
         client.paymentsHistory.unshift({ amount: amt, method, date: dateStr });
         client.balance = Math.max(0, (Number(client.balance) || 0) - amt);
-        saveClients();
+        await saveClients();
         showMsg(`Paiement de ${formatMoney(amt)} enregistré pour ${client.fullName}.`);
       }
 
       if (e.target.classList.contains("del-client-btn")) {
         clients.splice(idx, 1);
-        saveClients();
+        await saveClients();
         showMsg("Fiche client supprimée.");
       }
     });
@@ -631,7 +643,7 @@
               </div>
             </div>
 
-               <div class="card-footer-actions">
+            <div class="card-footer-actions">
               <button type="button" class="danger del-client-btn">Supprimer la fiche</button>
             </div>
           </article>
@@ -654,7 +666,27 @@
       applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
     });
 
-    renderAll();
+    async function initCloudClients() {
+      renderAll();
+      try {
+        const cloudItems = await loadModuleCloudOnce(MODULE_NAME);
+        if (cloudItems) {
+          clients = cloudItems;
+          localStorage.setItem(CLIENTS_KEY, JSON.stringify(clients));
+          renderAll();
+        }
+        subscribeModuleCloud(MODULE_NAME, (liveItems) => {
+          clients = liveItems;
+          localStorage.setItem(CLIENTS_KEY, JSON.stringify(clients));
+          renderAll();
+        });
+      } catch (err) {
+        console.error("Lecture cloud clients :", err);
+      }
+    }
+
+    initCloudClients();
   </script>
+
 </body>
 </html>
