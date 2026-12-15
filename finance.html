@@ -435,73 +435,112 @@
     </section>
   </div>
 
-  <script>
-    const FINANCE_KEY = "tallors_afrique_finance_v1";
-    const ORDERS_KEY = "tallors_afrique_commandes_v1";
-    const CLIENTS_KEY = "tallors_afrique_clients_v1";
-    const PROD_KEY = "tallors_afrique_production_v1";
-    const THEME_KEY = "tallors_afrique_theme_v1";
+<script type="module">
+  import {
+    saveModuleCloud,
+    loadModuleCloudOnce,
+    subscribeModuleCloud
+  } from "./cloud-sync.js";
 
-    const RECETTE_CATS = [
-      "Vente au détail",
-      "Vente en gros",
-      "Avance",
-      "Paiement complémentaire",
-      "Paiement partenaire"
-    ];
+  const FINANCE_KEY = "tallors_afrique_finance_v1";
+  const ORDERS_KEY = "tallors_afrique_commandes_v1";
+  const CLIENTS_KEY = "tallors_afrique_clients_v1";
+  const PROD_KEY = "tallors_afrique_production_v1";
+  const THEME_KEY = "tallors_afrique_theme_v1";
+  const MODULE_NAME = "finance";
 
-    const DEPENSE_CATS = [
-      "Matières premières",
-      "Main-d'œuvre",
-      "Transport",
-      "Fonctionnement",
-      "Entretien des machines",
-      "Autres charges"
-    ];
+  const RECETTE_CATS = [
+    "Vente au détail",
+    "Vente en gros",
+    "Avance",
+    "Paiement complémentaire",
+    "Paiement partenaire"
+  ];
 
-    let transactions = JSON.parse(localStorage.getItem(FINANCE_KEY) || "[]");
-    const feedbackMsg = document.getElementById("feedbackMsg");
+  const DEPENSE_CATS = [
+    "Matières premières",
+    "Main-d'œuvre",
+    "Transport",
+    "Fonctionnement",
+    "Entretien des machines",
+    "Autres charges"
+  ];
 
-    function todayISO() {
-      return new Date().toISOString().split("T")[0];
+  let transactions = JSON.parse(localStorage.getItem(FINANCE_KEY) || "[]");
+  const feedbackMsg = document.getElementById("feedbackMsg");
+
+  function todayISO() {
+    return new Date().toISOString().split("T")[0];
+  }
+
+  function formatMoney(n) {
+    return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+  }
+
+  function showMsg(text) {
+    feedbackMsg.textContent = text;
+    feedbackMsg.className = "msg success";
+    feedbackMsg.classList.remove("hidden");
+    setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+  }
+
+  function populateCategories() {
+    const flow = document.getElementById("txFlow").value;
+    const sel = document.getElementById("txCategory");
+    const list = flow === "recette" ? RECETTE_CATS : DEPENSE_CATS;
+    sel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
+  }
+
+  document.getElementById("txFlow").addEventListener("change", populateCategories);
+
+  function safeRead(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "[]");
+    } catch {
+      return [];
     }
+  }
 
-    function formatMoney(n) {
-      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+  function getProductionCostFromModule() {
+    const prodOrders = safeRead(PROD_KEY);
+    return prodOrders.reduce((s, o) => s + (Number(o.productionCost) || 0), 0);
+  }
+
+  async function saveTransactions() {
+    localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
+    renderAll();
+    try {
+      await saveModuleCloud(MODULE_NAME, {
+        transactions: transactions
+      });
+    } catch (err) {
+      console.error("Erreur sync cloud finance :", err);
     }
+  }
 
-    function showMsg(text) {
-      feedbackMsg.textContent = text;
-      feedbackMsg.className = "msg success";
-      feedbackMsg.classList.remove("hidden");
-      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
-    }
-
-    function populateCategories() {
-      const flow = document.getElementById("txFlow").value;
-      const sel = document.getElementById("txCategory");
-      const list = flow === "recette" ? RECETTE_CATS : DEPENSE_CATS;
-      sel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
-    }
-
-    document.getElementById("txFlow").addEventListener("change", populateCategories);
-
-    function safeRead(key) {
-      try {
-        return JSON.parse(localStorage.getItem(key) || "[]");
-      } catch {
-        return [];
+  async function initCloudFinance() {
+    try {
+      const cloudData = await loadModuleCloudOnce(MODULE_NAME);
+      if (Array.isArray(cloudData?.transactions)) {
+        transactions = cloudData.transactions;
+        localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
+        renderAll();
       }
+    } catch (err) {
+      console.error("Erreur chargement cloud finance :", err);
     }
 
-    function getProductionCostFromModule() {
-      const prodOrders = safeRead(PROD_KEY);
-      return prodOrders.reduce((s, o) => s + (Number(o.productionCost) || 0), 0);
-    }
+    subscribeModuleCloud(MODULE_NAME, (cloudData) => {
+      if (Array.isArray(cloudData?.transactions)) {
+        transactions = cloudData.transactions;
+        localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
+        renderAll();
+      }
+    });
+  }
 
-    function saveTransactions() {
-      localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
-      renderAll();
+  initCloudFinance();
+
     }
 
     document.getElementById("financeForm").addEventListener("submit", (e) => {
