@@ -472,34 +472,94 @@
     </div>
   </div>
 
-  <script>
-    const PARTNERS_KEY = "tallors_afrique_partners_v1";
-    const PARTNER_ORDERS_KEY = "tallors_afrique_partner_orders_v1";
-    const THEME_KEY = "tallors_afrique_theme_v1";
+<script type="module">
+  import {
+    saveModuleCloud,
+    loadModuleCloudOnce,
+    subscribeModuleCloud
+  } from "./cloud-sync.js";
 
-    let partners = JSON.parse(localStorage.getItem(PARTNERS_KEY) || "[]");
-    let partnerOrders = JSON.parse(localStorage.getItem(PARTNER_ORDERS_KEY) || "[]");
-    let currentView = "admin";
-    let activePartnerId = "";
+  const PARTNERS_KEY = "tallors_afrique_partners_v1";
+  const PARTNER_ORDERS_KEY = "tallors_afrique_partner_orders_v1";
+  const THEME_KEY = "tallors_afrique_theme_v1";
+  const MODULE_NAME = "partenaires";
 
-    const feedbackMsg = document.getElementById("feedbackMsg");
+  let partners = JSON.parse(localStorage.getItem(PARTNERS_KEY) || "[]");
+  let partnerOrders = JSON.parse(localStorage.getItem(PARTNER_ORDERS_KEY) || "[]");
+  let currentView = "admin";
+  let activePartnerId = "";
 
-    function formatMoney(n) {
-      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+  const feedbackMsg = document.getElementById("feedbackMsg");
+
+  function formatMoney(n) {
+    return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+  }
+
+  function showMsg(text) {
+    feedbackMsg.textContent = text;
+    feedbackMsg.className = "msg success";
+    feedbackMsg.classList.remove("hidden");
+    setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+  }
+
+  async function saveAll() {
+    localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners));
+    localStorage.setItem(PARTNER_ORDERS_KEY, JSON.stringify(partnerOrders));
+    renderAll();
+    try {
+      await saveModuleCloud(MODULE_NAME, {
+        partners: partners,
+        partnerOrders: partnerOrders
+      });
+    } catch (err) {
+      console.error("Erreur sync cloud partenaires :", err);
+    }
+  }
+
+  async function initCloudPartenaires() {
+    try {
+      const cloudData = await loadModuleCloudOnce(MODULE_NAME);
+      if (cloudData) {
+        let changed = false;
+        if (Array.isArray(cloudData.partners)) {
+          partners = cloudData.partners;
+          localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners));
+          changed = true;
+        }
+        if (Array.isArray(cloudData.partnerOrders)) {
+          partnerOrders = cloudData.partnerOrders;
+          localStorage.setItem(PARTNER_ORDERS_KEY, JSON.stringify(partnerOrders));
+          changed = true;
+        }
+        if (changed) {
+          renderAll();
+        }
+      }
+    } catch (err) {
+      console.error("Erreur chargement cloud partenaires :", err);
     }
 
-    function showMsg(text) {
-      feedbackMsg.textContent = text;
-      feedbackMsg.className = "msg success";
-      feedbackMsg.classList.remove("hidden");
-      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
-    }
+    subscribeModuleCloud(MODULE_NAME, (cloudData) => {
+      if (!cloudData) return;
+      let changed = false;
+      if (Array.isArray(cloudData.partners)) {
+        partners = cloudData.partners;
+        localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners));
+        changed = true;
+      }
+      if (Array.isArray(cloudData.partnerOrders)) {
+        partnerOrders = cloudData.partnerOrders;
+        localStorage.setItem(PARTNER_ORDERS_KEY, JSON.stringify(partnerOrders));
+        changed = true;
+      }
+      if (changed) {
+        renderAll();
+      }
+    });
+  }
 
-    function saveAll() {
-      localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners));
-      localStorage.setItem(PARTNER_ORDERS_KEY, JSON.stringify(partnerOrders));
-      renderAll();
-    }
+  initCloudPartenaires();
+
 
     function getActivePartner() {
       return partners.find((p) => p.id === activePartnerId) || null;
