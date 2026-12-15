@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Production & Atelier</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .progress-wrap {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    body.light-mode .progress-bar-bg {
+      background: rgba(15, 23, 42, 0.12);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .cards-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .prod-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .prod-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .prod-title {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .badge.late {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.5);
+    }
+
+    .badge.ok {
+      background: rgba(22, 163, 74, 0.2);
+      color: #bbf7d0;
+      border-color: rgba(22, 163, 74, 0.45);
+    }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 6px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .prod-grid strong {
+      color: var(--text);
+    }
+
+    .prod-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inline-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-controls input,
+    .inline-controls select {
+      width: auto;
+      min-width: 110px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — PRODUCTION & ATELIER</h1>
+        <p>Capacité réf. : 150 robes/semaine • Ordres & couturiers • Coûts & marges • Matières & machines</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine</a>
+        <a href="commandes.html" class="btn-link">📦 Commandes</a>
+        <a href="stock.html" class="btn-link">📊 Stock</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Capacité réf. / semaine</div>
+        <div class="stat-value">150 robes</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Terminées vs Objectif</div>
+        <div class="stat-value" id="statCompletedVsTarget">0 / 150</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Restant à confectionner</div>
+        <div class="stat-value" id="statRemaining">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Ordres en retard</div>
+        <div class="stat-value" id="statLateCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Marge totale estimée</div>
+        <div class="stat-value" id="statTotalMargin">0 FCFA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Dépenses matières & atelier</div>
+        <div class="stat-value" id="statWorkshopSpend">0 FCFA</div>
+      </div>
+    </section>
+
+    <div class="progress-wrap">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:0.84rem;">
+        <strong id="capacitySummaryText">Objectif hebdomadaire : 0 / 150 robes terminées (0%)</strong>
+        <span class="hint" id="capacityDeltaText">Écart objectif : -150 robes</span>
+      </div>
+      <div class="progress-bar-bg">
+        <div class="progress-bar-fill" id="capacityProgressBar"></div>
+      </div>
+    </div>
+
+    <div id="feedbackMsg" class="msg hidden"></div>
+
+    <!-- CREATION ORDRE DE FABRICATION -->
+    <section class="panel">
+      <div class="panel-title">Nouvel ordre de fabrication & calcul coût / marge</div>
+      <form id="prodForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="ofCode">Référence ordre (OF)</label>
+            <input type="text" id="ofCode" required />
+          </div>
+          <div class="field">
+            <label for="modelName">Modèle à confectionner</label>
+            <input type="text" id="modelName" placeholder="Ex. Robe Bazin Brodé" required />
+          </div>
+          <div class="field">
+            <label for="tailorName">Couturier / Équipe assignée</label>
+            <input type="text" id="tailorName" placeholder="Ex. Atelier Amina / Koffi" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="targetQty">Quantité à confectionner (robes)</label>
+            <input type="number" id="targetQty" min="1" value="30" required />
+          </div>
+          <div class="field">
+            <label for="completedQty">Quantité déjà terminée (robes)</label>
+            <input type="number" id="completedQty" min="0" value="0" required />
+          </div>
+          <div class="field">
+            <label for="dueDate">Date limite prévue</label>
+            <input type="date" id="dueDate" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="materialsUsed">Matières utilisées (tissus, fils, doublure...)</label>
+            <input type="text" id="materialsUsed" placeholder="Ex. 90m Bazin riche + mercerie" />
+          </div>
+          <div class="field">
+            <label for="productionCost">Coût total de fabrication (FCFA)</label>
+            <input type="number" id="productionCost" min="0" value="300000" required />
+          </div>
+          <div class="field">
+            <label for="salePricePerUnit">Prix de vente unitaire (FCFA)</label>
+            <input type="number" id="salePricePerUnit" min="0" value="25000" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="prodStatus">Statut de production</label>
+            <select id="prodStatus">
+              <option value="Planifié">Planifié</option>
+              <option value="En cours">En cours</option>
+              <option value="Terminé">Terminé</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prodNotes">Observations / délais</label>
+            <input type="text" id="prodNotes" placeholder="Ex. Priorité commande gros" />
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Enregistrer l'ordre de fabrication</button>
+      </form>
+    </section>
+
+    <!-- LISTE DES ORDRES -->
+    <section class="panel">
+      <div class="panel-title">Suivi des ordres de fabrication (Objectifs vs Réel)</div>
+      <div class="cards-list" id="prodOrdersList"></div>
+    </section>
+
+    <!-- MATIERES, ACCESSOIRES, DEPENSES & MACHINES -->
+    <section class="panel">
+      <div class="panel-title">Atelier : Tissus, accessoires, fournitures, dépenses & machines</div>
+      <form id="workshopForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="wsCategory">Type d'élément</label>
+            <select id="wsCategory">
+              <option value="Tissu">Tissu</option>
+              <option value="Accessoire / Fourniture">Accessoire / Fourniture</option>
+              <option value="Dépense fabrication">Dépense liée à la fabrication</option>
+              <option value="Machine atelier">Machine de l'atelier</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="wsName">Désignation</label>
+            <input type="text" id="wsName" placeholder="Ex. Bazin Getzner Bleu, Surjeteuse..." required />
+          </div>
+          <div class="field">
+            <label for="wsQtyConsumed">Quantité consommée / unité</label>
+            <input type="text" id="wsQtyConsumed" placeholder="Ex. 25 mètres ou 1 machine" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="wsCost">Coût / Dépense (FCFA)</label>
+            <input type="number" id="wsCost" min="0" value="0" required />
+          </div>
+          <div class="field">
+            <label for="wsState">État / Note (ex. En service, Maintenance...)</label>
+            <input type="text" id="wsState" placeholder="Ex. Bon état / Consommé sur lot #12" />
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Ajouter à l'atelier</button>
+      </form>
+
+      <div class="cards-list" id="workshopList" style="margin-top:14px;"></div>
+    </section>
+  </div>
+
+  <script>
+    const WEEKLY_CAPACITY = 150;
+    const PROD_KEY = "tallors_afrique_production_v1";
+    const WS_KEY = "tallors_afrique_workshop_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+
+    let prodOrders = JSON.parse(localStorage.getItem(PROD_KEY) || "[]");
+    let workshopEntries = JSON.parse(localStorage.getItem(WS_KEY) || "[]");
+
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    function formatMoney(n) {
+      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showMsg(text) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = "msg success";
+      feedbackMsg.classList.remove("hidden");
+      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+    }
+
+    function generateOfCode() {
+      return "OF-" + Math.floor(1000 + Math.random() * 9000);
+    }
+
+    function todayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function isOrderLate(order) {
+      if (order.status === "Terminé") return false;
+      const remaining = Math.max(0, (Number(order.targetQty) || 0) - (Number(order.completedQty) || 0));
+      if (remaining <= 0 || !order.dueDate) return false;
+      return order.dueDate < todayISO();
+    }
+
+    function computeOrderMetrics(order) {
+      const targetQty = Math.max(1, Number(order.targetQty) || 1);
+      const completedQty = Math.max(0, Number(order.completedQty) || 0);
+      const remainingQty = Math.max(0, targetQty - completedQty);
+      const productionCost = Math.max(0, Number(order.productionCost) || 0);
+      const salePricePerUnit = Math.max(0, Number(order.salePricePerUnit) || 0);
+      const unitCost = productionCost / targetQty;
+      const estimatedRevenue = targetQty * salePricePerUnit;
+      const estimatedMargin = estimatedRevenue - productionCost;
+      const late = isOrderLate({ ...order, targetQty, completedQty });
+
+      return {
+        targetQty,
+        completedQty,
+        remainingQty,
+        productionCost,
+        salePricePerUnit,
+        unitCost,
+        estimatedRevenue,
+        estimatedMargin,
+        late
+      };
+    }
+
+    function saveProd() {
+      localStorage.setItem(PROD_KEY, JSON.stringify(prodOrders));
+      renderAll();
+    }
+
+    function saveWorkshop() {
+      localStorage.setItem(WS_KEY, JSON.stringify(workshopEntries));
+      renderAll();
+    }
+
+    document.getElementById("prodForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const order = {
+        id: String(Date.now()),
+        ofCode: document.getElementById("ofCode").value.trim() || generateOfCode(),
+        modelName: document.getElementById("modelName").value.trim(),
+        tailorName: document.getElementById("tailorName").value.trim(),
+        targetQty: Math.max(1, Number(document.getElementById("targetQty").value) || 1),
+        completedQty: Math.max(0, Number(document.getElementById("completedQty").value) || 0),
+        dueDate: document.getElementById("dueDate").value,
+        materialsUsed: document.getElementById("materialsUsed").value.trim() || "—",
+        productionCost: Math.max(0, Number(document.getElementById("productionCost").value) || 0),
+        salePricePerUnit: Math.max(0, Number(document.getElementById("salePricePerUnit").value) || 0),
+        status: document.getElementById("prodStatus").value,
+        notes: document.getElementById("prodNotes").value.trim()
+      };
+
+      prodOrders.unshift(order);
+      saveProd();
+      document.getElementById("prodForm").reset();
+      document.getElementById("ofCode").value = generateOfCode();
+      document.getElementById("dueDate").value = todayISO();
+      showMsg(`Ordre ${order.ofCode} enregistré.`);
+    });
+
+    document.getElementById("workshopForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const entry = {
+        id: String(Date.now()),
+        category: document.getElementById("wsCategory").value,
+        name: document.getElementById("wsName").value.trim(),
+        qtyConsumed: document.getElementById("wsQtyConsumed").value.trim(),
+        cost: Math.max(0, Number(document.getElementById("wsCost").value) || 0),
+        state: document.getElementById("wsState").value.trim() || "—"
+      };
+
+      workshopEntries.unshift(entry);
+      saveWorkshop();
+      document.getElementById("workshopForm").reset();
+      showMsg(`Élément "${entry.name}" ajouté à l'atelier.`);
+    });
+
+    document.getElementById("prodOrdersList").addEventListener("click", (e) => {
+      const card = e.target.closest(".prod-card");
+      if (!card) return;
+      const idx = prodOrders.findIndex((o) => o.id === card.dataset.id);
+      if (idx === -1) return;
+
+      if (e.target.classList.contains("update-prod-btn")) {
+        const nextCompleted = Math.max(0, Number(card.querySelector(".completed-input").value) || 0);
+        const nextStatus = card.querySelector(".status-prod-select").value;
+        prodOrders[idx].completedQty = nextCompleted;
+        prodOrders[idx].status = nextStatus;
+        if (nextCompleted >= prodOrders[idx].targetQty && nextStatus !== "Terminé") {
+          prodOrders[idx].status = "Terminé";
+        }
+        saveProd();
+        showMsg(`Ordre ${prodOrders[idx].ofCode} mis à jour.`);
+      }
+
+      if (e.target.classList.contains("del-prod-btn")) {
+        prodOrders.splice(idx, 1);
+        saveProd();
+        showMsg("Ordre de fabrication supprimé.");
+      }
+    });
+
+    document.getElementById("workshopList").addEventListener("click", (e) => {
+      const card = e.target.closest(".prod-card");
+      if (!card) return;
+      const idx = workshopEntries.findIndex((w) => w.id === card.dataset.id);
+      if (idx === -1) return;
+      if (e.target.classList.contains("del-ws-btn")) {
+        workshopEntries.splice(idx, 1);
+        saveWorkshop();
+        showMsg("Élément d'atelier supprimé.");
+      }
+    });
+
+    function renderAll() {
+      let totalCompleted = 0;
+      let totalRemaining = 0;
+      let lateCount = 0;
+      let totalMargin = 0;
+
+      const listEl = document.getElementById("prodOrdersList");
+
+if (!prodOrders.length) {
+        listEl.innerHTML = `<p class="hint">Aucun ordre de fabrication enregistré pour le moment.</p>`;
+      } else {
+        listEl.innerHTML = prodOrders.map((o) => {
+          const m = computeOrderMetrics(o);
+          totalCompleted += m.completedQty;
+          totalRemaining += m.remainingQty;
+          if (m.late) lateCount += 1;
+          totalMargin += m.estimatedMargin;
+
+          return `
+            <article class="prod-card" data-id="${o.id}">
+              <div class="prod-top">
+                <div>
+                  <span class="prod-title">${o.ofCode} — ${o.modelName}</span>
+                  <span class="badge">${o.status}</span>
+                </div>
+                <span class="badge ${m.late ? "late" : "ok"}">${m.late ? "En retard" : "Dans les délais"}</span>
+              </div>
+
+              <div class="prod-grid">
+                <div><strong>Couturier :</strong> ${o.tailorName}</div>
+                <div><strong>Échéance :</strong> ${o.dueDate || "—"}</div>
+                <div><strong>Objectif :</strong> ${m.targetQty} robes • <strong>Terminées :</strong> ${m.completedQty} • <strong>Restantes :</strong> ${m.remainingQty}</div>
+                <div><strong>Matières :</strong> ${o.materialsUsed}</div>
+                <div><strong>Coût fabrication :</strong> ${formatMoney(m.productionCost)} (${formatMoney(Math.round(m.unitCost))}/robe)</div>
+                <div><strong>Marge estimée :</strong> ${formatMoney(m.estimatedMargin)}</div>
+              </div>
+
+              <div class="prod-bottom">
+                <div class="inline-controls">
+                  <input type="number" class="completed-input" min="0" value="${m.completedQty}" title="Quantité terminée" />
+                  <select class="status-prod-select">
+                    <option value="Planifié" ${o.status === "Planifié" ? "selected" : ""}>Planifié</option>
+                    <option value="En cours" ${o.status === "En cours" ? "selected" : ""}>En cours</option>
+                    <option value="Terminé" ${o.status === "Terminé" ? "selected" : ""}>Terminé</option>
+                  </select>
+                  <button type="button" class="update-prod-btn">Mettre à jour</button>
+                </div>
+                <button type="button" class="danger del-prod-btn">Supprimer</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      const wsSpend = workshopEntries.reduce((s, w) => s + (Number(w.cost) || 0), 0);
+      const pct = Math.min(100, Math.round((totalCompleted / WEEKLY_CAPACITY) * 100));
+      const delta = totalCompleted - WEEKLY_CAPACITY;
+
+      document.getElementById("statCompletedVsTarget").textContent = `${totalCompleted} / ${WEEKLY_CAPACITY}`;
+      document.getElementById("statRemaining").textContent = totalRemaining;
+      document.getElementById("statLateCount").textContent = lateCount;
+      document.getElementById("statTotalMargin").textContent = formatMoney(totalMargin);
+      document.getElementById("statWorkshopSpend").textContent = formatMoney(wsSpend);
+
+      document.getElementById("capacitySummaryText").textContent =
+        `Objectif hebdomadaire : ${totalCompleted} / ${WEEKLY_CAPACITY} robes terminées (${pct}%)`;
+      document.getElementById("capacityDeltaText").textContent =
+        delta >= 0 ? `Objectif dépassé de +${delta} robes` : `Écart objectif : ${delta} robes`;
+      document.getElementById("capacityProgressBar").style.width = `${pct}%`;
+
+      const wsListEl = document.getElementById("workshopList");
+      if (!workshopEntries.length) {
+        wsListEl.innerHTML = `<p class="hint">Aucun tissu, accessoire, dépense ou machine enregistré pour le moment.</p>`;
+      } else {
+        wsListEl.innerHTML = workshopEntries.map((w) => `
+          <article class="prod-card" data-id="${w.id}">
+            <div class="prod-top">
+              <div>
+                <span class="prod-title">${w.name}</span>
+                <span class="badge">${w.category}</span>
+              </div>
+              <button type="button" class="danger del-ws-btn">Supprimer</button>
+            </div>
+            <div class="prod-grid">
+              <div><strong>Quantité / Unité :</strong> ${w.qtyConsumed}</div>
+              <div><strong>Coût / Dépense :</strong> ${formatMoney(w.cost)}</div>
+              <div><strong>État / Note :</strong> ${w.state}</div>
+            </div>
+          </article>
+        `).join("");
+      }
+    }
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
+    });
+
+    document.getElementById("ofCode").value = generateOfCode();
+    document.getElementById("dueDate").value = todayISO();
+    renderAll();
+  </script>
+</body>
+</html>
