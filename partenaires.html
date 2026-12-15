@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Espace Partenaires & Représentants</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .mode-switch {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .cards-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .item-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 6px 12px;
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin: 8px 0;
+    }
+
+    .item-grid strong {
+      color: var(--text);
+    }
+
+    .privacy-note {
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — ESPACE PARTENAIRES & REPRÉSENTANTS</h1>
+        <p>Comptes partenaires • Tarifs pro • Catalogues • Commandes & suivi • Accès cloisonné</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine</a>
+        <a href="commandes.html" class="btn-link">📦 Commandes</a>
+        <a href="clients.html" class="btn-link">👥 Clients</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <!-- SÉLECTEUR DE VUE : ADMINISTRATION OU ESPACE PARTENAIRE -->
+    <section class="mode-switch">
+      <div>
+        <strong>Mode d'affichage actuel :</strong>
+        <span id="currentRoleBadge" class="badge">Administration</span>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+        <button type="button" id="switchAdminBtn" class="primary">Gestion des comptes (Admin)</button>
+        <select id="activePartnerSelect" style="width:auto; min-width:210px;">
+          <option value="">-- Ouvrir un compte partenaire --</option>
+        </select>
+      </div>
+    </section>
+
+    <div class="privacy-note">
+      <strong>Politique d'accès :</strong> L'espace partenaire affiche uniquement les catalogues autorisés, les tarifs professionnels, les commandes passées, leur suivi et les commissions éventuelles. Les données financières confidentielles de l'entreprise (coûts internes, marges, charges et rapports internes) sont exclues de cet espace.
+    </div>
+
+    <div id="feedbackMsg" class="msg hidden"></div>
+
+    <!-- SECTION ADMIN : CRÉATION & GESTION DES COMPTES PARTENAIRES -->
+    <div id="adminSection">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Comptes partenaires</div>
+          <div class="stat-value" id="statPartnersTotal">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Pays couverts</div>
+          <div class="stat-value" id="statCountriesCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Commandes partenaires</div>
+          <div class="stat-value" id="statPartnerOrdersCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Volume commandes partenaires</div>
+          <div class="stat-value" id="statPartnerVolume">0 FCFA</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Créer un compte partenaire / représentant</div>
+        <form id="partnerAccountForm">
+          <div class="grid-3">
+            <div class="field">
+              <label for="partnerName">Nom du représentant / Société</label>
+              <input type="text" id="partnerName" placeholder="Ex. Maison Lumière / A. Diallo" required />
+            </div>
+            <div class="field">
+              <label for="partnerContact">Contact (Téléphone / E-mail)</label>
+              <input type="text" id="partnerContact" placeholder="Ex. +225 07 00 00 00 00" required />
+            </div>
+            <div class="field">
+              <label for="partnerCountry">Pays d'activité</label>
+              <input type="text" id="partnerCountry" placeholder="Ex. Côte d'Ivoire / Bénin / France" required />
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="field">
+              <label for="partnerZone">Zone / Ville couverte</label>
+              <input type="text" id="partnerZone" placeholder="Ex. Abidjan / Littoral / International" required />
+            </div>
+            <div class="field">
+              <label for="partnerCatalogAccess">Catalogue accessible</label>
+              <select id="partnerCatalogAccess">
+                <option value="Catalogue Complet (Détail & Gros)">Catalogue Complet (Détail & Gros)</option>
+                <option value="Catalogue Gros & Collections Pro">Catalogue Gros & Collections Pro</option>
+                <option value="Catalogue Haute Couture & Sur-Mesure">Catalogue Haute Couture & Sur-Mesure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="partnerProPrice">Tarif professionnel unitaire autorisé (FCFA)</label>
+              <input type="number" id="partnerProPrice" min="100" value="18000" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="partnerCommissionMode">Dispositif de commission</label>
+              <select id="partnerCommissionMode">
+                <option value="none">Sans commission (tarif pro direct)</option>
+                <option value="enabled">Commission activée</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="partnerCommissionRate">Taux de commission (%)</label>
+              <input type="number" id="partnerCommissionRate" min="0" max="50" step="0.5" value="5" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="partnerInfo">Informations professionnelles & conditions</label>
+            <textarea id="partnerInfo" placeholder="Registre/référence pro, modalités de représentation, notes..."></textarea>
+          </div>
+
+          <button type="submit" class="primary">Créer le compte partenaire</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Répertoire des comptes partenaires & représentants</div>
+        <div class="cards-list" id="partnersAdminList"></div>
+      </section>
+    </div>
+
+    <!-- SECTION PARTENAIRE : VUE DÉDIÉE AU COMPTE SÉLECTIONNÉ -->
+    <div id="partnerPortalSection" class="hidden">
+      <section class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Pays d'activité</div>
+          <div class="stat-value" id="portalCountry">—</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tarif professionnel autorisé</div>
+          <div class="stat-value" id="portalProPrice">0 FCFA</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Mes commandes</div>
+          <div class="stat-value" id="portalOrdersCount">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Commissions cumulées (si actif)</div>
+          <div class="stat-value" id="portalCommissionTotal">0 FCFA</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title" id="portalWelcomeTitle">Profil & Catalogue autorisé</div>
+        <div class="item-grid" id="portalProfileDetails"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Passer une commande partenaire</div>
+        <form id="partnerOrderForm">
+          <div class="grid-3">
+            <div class="field">
+              <label for="poModel">Modèle du catalogue</label>
+              <input type="text" id="poModel" placeholder="Ex. Ensemble Bazin Prestige" required />
+            </div>
+            <div class="field">
+              <label for="poQty">Quantité (pièces)</label>
+              <input type="number" id="poQty" min="1" value="10" required />
+            </div>
+            <div class="field">
+              <label for="poDestination">Destination / Client final</label>
+              <input type="text" id="poDestination" placeholder="Ville / Point de livraison" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label for="poNotes">Précisions (tailles, couleurs, délais)</label>
+              <input type="text" id="poNotes" placeholder="Ex. Assortiment M/L/XL" />
+            </div>
+            <div class="field">
+              <label>Montant estimé au tarif professionnel</label>
+              <input type="text" id="poEstimatedTotal" readonly value="180 000 FCFA" />
+            </div>
+          </div>
+
+          <button type="submit" class="primary">Valider la commande partenaire</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="panel-title">Suivi de mes commandes & historique des opérations</div>
+        <div class="cards-list" id="portalOrdersList"></div>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    const PARTNERS_KEY = "tallors_afrique_partners_v1";
+    const PARTNER_ORDERS_KEY = "tallors_afrique_partner_orders_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+
+    let partners = JSON.parse(localStorage.getItem(PARTNERS_KEY) || "[]");
+    let partnerOrders = JSON.parse(localStorage.getItem(PARTNER_ORDERS_KEY) || "[]");
+    let currentView = "admin";
+    let activePartnerId = "";
+
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    function formatMoney(n) {
+      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showMsg(text) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = "msg success";
+      feedbackMsg.classList.remove("hidden");
+      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+    }
+
+    function saveAll() {
+      localStorage.setItem(PARTNERS_KEY, JSON.stringify(partners));
+      localStorage.setItem(PARTNER_ORDERS_KEY, JSON.stringify(partnerOrders));
+      renderAll();
+    }
+
+    function getActivePartner() {
+      return partners.find((p) => p.id === activePartnerId) || null;
+    }
+
+    document.getElementById("partnerAccountForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const commMode = document.getElementById("partnerCommissionMode").value;
+      const commRate = commMode === "enabled" ? Math.max(0, Number(document.getElementById("partnerCommissionRate").value) || 0) : 0;
+
+      const partner = {
+        id: "PRT-" + Math.floor(1000 + Math.random() * 9000),
+        name: document.getElementById("partnerName").value.trim(),
+        contact: document.getElementById("partnerContact").value.trim(),
+        country: document.getElementById("partnerCountry").value.trim(),
+        zone: document.getElementById("partnerZone").value.trim(),
+        catalogAccess: document.getElementById("partnerCatalogAccess").value,
+        proPrice: Math.max(100, Number(document.getElementById("partnerProPrice").value) || 18000),
+        commissionEnabled: commMode === "enabled",
+        commissionRate: commRate,
+        info: document.getElementById("partnerInfo").value.trim() || "—"
+      };
+
+      partners.unshift(partner);
+      saveAll();
+      document.getElementById("partnerAccountForm").reset();
+      showMsg(`Compte partenaire créé : ${partner.name} (${partner.id}).`);
+    });
+
+    function updatePartnerOrderPreview() {
+      const p = getActivePartner();
+      const qty = Math.max(1, Number(document.getElementById("poQty").value) || 1);
+      const price = p ? Number(p.proPrice) || 0 : 0;
+      document.getElementById("poEstimatedTotal").value = formatMoney(qty * price);
+    }
+
+    document.getElementById("poQty").addEventListener("input", updatePartnerOrderPreview);
+
+    document.getElementById("partnerOrderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const p = getActivePartner();
+      if (!p) return;
+
+      const qty = Math.max(1, Number(document.getElementById("poQty").value) || 1);
+      const total = qty * (Number(p.proPrice) || 0);
+      const commission = p.commissionEnabled ? Math.round(total * ((Number(p.commissionRate) || 0) / 100)) : 0;
+
+      const order = {
+        id: "PCO-" + Math.floor(1000 + Math.random() * 9000),
+        partnerId: p.id,
+        partnerName: p.name,
+        date: new Date().toISOString().split("T")[0],
+        model: document.getElementById("poModel").value.trim(),
+        qty,
+        destination: document.getElementById("poDestination").value.trim(),
+        notes: document.getElementById("poNotes").value.trim() || "—",
+        total,
+        commission,
+        status: "Transmise"
+      };
+
+      partnerOrders.unshift(order);
+      saveAll();
+      document.getElementById("partnerOrderForm").reset();
+      document.getElementById("poQty").value = 10;
+      updatePartnerOrderPreview();
+      showMsg(`Commande partenaire ${order.id} enregistrée.`);
+    });
+
+    document.getElementById("partnersAdminList").addEventListener("click", (e) => {
+      const card = e.target.closest(".item-card");
+      if (!card) return;
+      const pid = card.dataset.id;
+      const idx = partners.findIndex((p) => p.id === pid);
+      if (idx === -1) return;
+
+      if (e.target.classList.contains("open-portal-btn")) {
+        activePartnerId = pid;
+        currentView = "partner";
+        renderAll();
+      } else if (e.target.classList.contains("del-partner-btn")) {
+        partners.splice(idx, 1);
+        if (activePartnerId === pid) {
+          activePartnerId = "";
+          currentView = "admin";
+        }
+        saveAll();
+        showMsg("Compte partenaire supprimé.");
+      }
+    });
+
+    document.getElementById("portalOrdersList").addEventListener("change", (e) => {
+      if (!e.target.classList.contains("po-status-select")) return;
+      const card = e.target.closest(".item-card");
+      if (!card) return;
+      const order = partnerOrders.find((o) => o.id === card.dataset.id);
+      if (!order) return;
+      order.status = e.target.value;
+      saveAll();
+      showMsg(`Statut de la commande ${order.id} mis à jour.`);
+    });
+
+    document.getElementById("switchAdminBtn").addEventListener("click", () => {
+      currentView = "admin";
+      activePartnerId = "";
+      renderAll();
+    });
+
+    document.getElementById("activePartnerSelect").addEventListener("change", (e) => {
+      if (e.target.value) {
+        activePartnerId = e.target.value;
+        currentView = "partner";
+      } else {
+        activePartnerId = "";
+        currentView = "admin";
+      }
+      renderAll();
+    });
+
+    function renderAll() {
+      const sel = document.getElementById("activePartnerSelect");
+      sel.innerHTML = `<option value="">-- Ouvrir un compte partenaire --</option>` +
+        partners.map((p) => `<option value="${p.id}" ${p.id === activePartnerId ? "selected" : ""}>${p.name} (${p.country})</option>`).join("");
+
+      const badge = document.getElementById("currentRoleBadge");
+      const adminSec = document.getElementById("adminSection");
+      const portalSec = document.getElementById("partnerPortalSection");
+
+      const activeP = getActivePartner();
+      if (currentView === "partner" && activeP) {
+        badge.textContent = `Espace Partenaire : ${activeP.name}`;
+        adminSec.classList.add("hidden");
+        portalSec.classList.remove("hidden");
+
+        const myOrders = partnerOrders.filter((o) => o.partnerId === activeP.id);
+        const myComm = myOrders.reduce((s, o) => s + (Number(o.commission) || 0), 0);
+
+        document.getElementById("portalCountry").textContent = activeP.country;
+        document.getElementById("portalProPrice").textContent = formatMoney(activeP.proPrice);
+        document.getElementById("portalOrdersCount").textContent = myOrders.length;
+        document.getElementById("portalCommissionTotal").textContent = activeP.commissionEnabled
+          ? formatMoney(myComm)
+          : "Non activée";
+
+        document.getElementById("portalWelcomeTitle").textContent =
+          `Espace partenaire — ${activeP.name} (${activeP.id})`;
+
+        document.getElementById("portalProfileDetails").innerHTML = `
+          <div><strong>Contact :</strong> ${activeP.contact}</div>
+          <div><strong>Pays d'activité :</strong> ${activeP.country}</div>
+          <div><strong>Zone :</strong> ${activeP.zone}</div>
+          <div><strong>Catalogue autorisé :</strong> ${activeP.catalogAccess}</div>
+          <div><strong>Commission :</strong> ${activeP.commissionEnabled ? activeP.commissionRate + "% actif" : "Désactivée"}</div>
+          <div><strong>Infos pro :</strong> ${activeP.info}</div>
+        `;
+
+        updatePartnerOrderPreview();
+
+        const ordersList = document.getElementById("portalOrdersList");
+        if (!myOrders.length) {
+          ordersList.innerHTML = `<p class="hint">Aucune opération enregistrée sur ce compte partenaire pour le moment.</p>`;
+        } else {
+          ordersList.innerHTML = myOrders.map((o) => `
+            <article class="item-card" data-id="${o.id}">
+              <div class="item-top">
+                <div>
+                  <span class="item-title">${o.id} — ${o.model}</span>
+                  <span class="badge">${o.date}</span>
+                </div>
+                <select class="po-status-select" style="width:auto;">
+                  <option value="Transmise" ${o.status === "Transmise" ? "selected" : ""}>Transmise</option>
+                  <option value="En préparation" ${o.status === "En préparation" ? "selected" : ""}>En préparation</option>
+                  <option value="Expédiée" ${o.status === "Expédiée" ? "selected" : ""}>Expédiée</option>
+                  <option value="Livrée" ${o.status === "Livrée" ? "selected" : ""}>Livrée</option>
+                </select>
+              </div>
+              <div class="item-grid">
+                <div><strong>Quantité :</strong> ${o.qty} pièce(s)</div>
+                <div><strong>Destination :</strong> ${o.destination}</div>
+                <div><strong>Montant pro :</strong> ${formatMoney(o.total)}</div>
+                <div><strong>Commission :</strong> ${activeP.commissionEnabled ? formatMoney(o.commission) : "—"}</div>
+                <div style="grid-column: 1 / -1;"><strong>Détails :</strong> ${o.notes}</div>
+              </div>
+            </article>
+          `).join("");
+        }
+      } else {
+        currentView = "admin";
+        badge.textContent = "Administration";
+        adminSec.classList.remove("hidden");
+        portalSec.classList.add("hidden");
+
+        const countries = new Set(partners.map((p) => p.country.trim().toLowerCase()).filter(Boolean));
+        const totalVol = partnerOrders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+
+        document.getElementById("statPartnersTotal").textContent = partners.length;
+        document.getElementById("statCountriesCount").textContent = countries.size;
+        document.getElementById("statPartnerOrdersCount").textContent = partnerOrders.length;
+        document.getElementById("statPartnerVolume").textContent = formatMoney(totalVol);
+
+        const adminList = document.getElementById("partnersAdminList");
+        if (!partners.length) {
+          adminList.innerHTML = `<p class="hint">Aucun compte partenaire créé pour le moment.</p>`;
+        } else {
+          adminList.innerHTML = partners.map((p) => `
+            <article class="item-card" data-id="${p.id}">
+              <div class="item-top">
+                <div>
+                  <span class="item-title">${p.name}</span>
+                  <span class="badge">${p.id}</span>
+                  <span class="badge">${p.country}</span>
+                </div>
+                <div style="display:flex; gap:8px;">
+                  <button type="button" class="open-portal-btn">Ouvrir espace partenaire</button>
+                  <button type="button" class="danger del-partner-btn">Supprimer</button>
+                </div>
+              </div>
+              <div class="item-grid">
+                <div><strong>Contact :</strong> ${p.contact}</div>
+                <div><strong>Zone :</strong> ${p.zone}</div>
+                <div><strong>Catalogue :</strong> ${p.catalogAccess}</div>
+                <div><strong>Tarif pro :</strong> ${formatMoney(p.proPrice)}</div>
+                <div><strong>Commission :</strong> ${p.commissionEnabled ? p.commissionRate + "%" : "Non activée"}</div>
+                <div><strong>Infos pro :</strong> ${p.info}</div>
+              </div>
+            </article>
+          `).join("");
+        }
+      }
+    }
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
