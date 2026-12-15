@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Gestion des Commandes</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --info: #0284c7;
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .type-tab {
+      text-align: center;
+      justify-content: center;
+      padding: 10px 8px;
+      font-size: 0.84rem;
+    }
+
+    .type-tab.active {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    .sub-box {
+      background: var(--surface-soft);
+      border: 1px dashed var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      margin: 10px 0 14px;
+    }
+
+    .sub-box-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .calc-bar {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+
+    .calc-item span {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .calc-item strong {
+      font-size: 1rem;
+      color: var(--gold-light);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .warn-text {
+      color: #fca5a5;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .filters-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .orders-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .order-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .order-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .order-num {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .order-details {
+      font-size: 0.84rem;
+      color: var(--muted);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 6px 12px;
+      margin: 8px 0;
+    }
+
+    .order-details strong {
+      color: var(--text);
+    }
+
+    .order-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .inline-update {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .inline-update select,
+    .inline-update input {
+      width: auto;
+      min-width: 140px;
+      padding: 7px 9px;
+      font-size: 0.82rem;
+    }
+
+    .ref-preview {
+      margin-top: 8px;
+      max-height: 150px;
+      object-fit: contain;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #00000022;
+      display: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.error {
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      color: #fecaca;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — COMMANDES</h1>
+        <p>Détail • Gros (dès 48 douzaines) • Personnalisées • Suivi complet & statuts</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine / Catalogue</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="stat-card">
+        <div class="stat-label">Total commandes</div>
+        <div class="stat-value" id="statCount">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Montant total</div>
+        <div class="stat-value" id="statTotal">0 FCFA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Avances reçues</div>
+        <div class="stat-value" id="statAdvance">0 FCFA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Reste à payer</div>
+        <div class="stat-value" id="statBalance">0 FCFA</div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">Nouvelle commande</div>
+
+      <div class="type-tabs" role="tablist">
+        <button type="button" class="type-tab active" data-type="detail">Détail</button>
+        <button type="button" class="type-tab" data-type="gros">En gros (≥ 48 douz.)</button>
+        <button type="button" class="type-tab" data-type="personnalisee">Personnalisée</button>
+      </div>
+
+      <div id="formFeedback" class="msg hidden"></div>
+
+      <form id="orderForm">
+        <input type="hidden" id="orderType" value="detail" />
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="orderNumber">Numéro unique de commande</label>
+            <input type="text" id="orderNumber" required />
+          </div>
+          <div class="field">
+            <label for="orderDate">Date d'enregistrement</label>
+            <input type="date" id="orderDate" required />
+          </div>
+          <div class="field">
+            <label for="clientId">Identifiant client</label>
+            <input type="text" id="clientId" placeholder="Ex. CLT-014 ou Nom/Téléphone" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="destinationCountry">Pays de destination</label>
+            <input type="text" id="destinationCountry" placeholder="Ex. Bénin, Côte d'Ivoire, France..." required />
+          </div>
+          <div class="field">
+            <label for="deliveryDate">Date prévue de livraison</label>
+            <input type="date" id="deliveryDate" required />
+          </div>
+          <div class="field">
+            <label for="orderStatus">Statut de la commande</label>
+            <select id="orderStatus">
+              <option value="Nouvelle commande">Nouvelle commande</option>
+              <option value="En attente de confirmation">En attente de confirmation</option>
+              <option value="Confirmée">Confirmée</option>
+              <option value="En attente de production">En attente de production</option>
+              <option value="En production">En production</option>
+              <option value="Production terminée">Production terminée</option>
+              <option value="En préparation d'expédition">En préparation d'expédition</option>
+              <option value="Expédiée">Expédiée</option>
+              <option value="Livrée">Livrée</option>
+              <option value="Annulée">Annulée</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- SECTION DETAIL -->
+        <div class="sub-box" id="boxDetail">
+          <div class="sub-box-title">Commande au détail</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="detailModel">Modèle de robe</label>
+              <input type="text" id="detailModel" placeholder="Ex. Robe Bazin Brodé Royal" />
+            </div>
+            <div class="field">
+              <label for="detailSize">Taille</label>
+              <select id="detailSize">
+                <option value="S">S</option>
+                <option value="M" selected>M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
+                <option value="XXL">XXL</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="detailColor">Couleur</label>
+              <input type="text" id="detailColor" placeholder="Ex. Bleu Roi & Or" />
+            </div>
+            <div class="field">
+              <label for="detailQty">Nombre de robes</label>
+              <input type="number" id="detailQty" min="1" value="1" />
+            </div>
+            <div class="field">
+              <label for="detailUnitPrice">Prix unitaire (FCFA)</label>
+              <input type="number" id="detailUnitPrice" min="0" value="25000" />
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION EN GROS -->
+        <div class="sub-box hidden" id="boxGros">
+          <div class="sub-box-title">Commande en gros (minimum 48 douzaines = 576 robes)</div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="grosModels">Modèles / liste des produits</label>
+              <input type="text" id="grosModels" placeholder="Ex. Modèles A & B assortis" />
+            </div>
+            <div class="field">
+              <label for="grosDozens">Nombre de douzaines (min. 48)</label>
+              <input type="number" id="grosDozens" min="48" value="48" />
+              <span class="hint" id="grosMinHint">Minimum requis : 48 douzaines (576 robes).</span>
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="grosPricePerRobes">Tarif unitaire / négocié par robe (FCFA)</label>
+              <input type="number" id="grosPricePerRobes" min="0" value="15000" />
+            </div>
+            <div class="field">
+              <label for="grosProductionPlan">Planification de production</label>
+              <input type="text" id="grosProductionPlan" placeholder="Ex. 4 semaines à 150 robes/semaine" />
+            </div>
+            <div class="field">
+              <label for="grosSplitDelivery">Livraison fractionnée</label>
+              <select id="grosSplitDelivery">
+                <option value="Non (livraison unique)">Non (livraison unique)</option>
+                <option value="Oui (par tranches / lots)">Oui (par tranches / lots)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION PERSONNALISEE -->
+        <div class="sub-box hidden" id="boxCustom">
+          <div class="sub-box-title">Commande personnalisée</div>
+          <div class="field">
+            <label for="customDescription">Description du modèle souhaité</label>
+            <textarea id="customDescription" placeholder="Coupe, tissus, broderies, finitions, détails particuliers..."></textarea>
+          </div>
+          <div class="grid-2">
+            <div class="field">
+              <label for="customRefUrl">Lien photo de référence (URL https://...)</label>
+              <input type="url" id="customRefUrl" placeholder="https://i.ibb.co/..." />
+              <img id="customRefPreview" class="ref-preview" alt="Aperçu référence" />
+            </div>
+            <div class="field">
+              <label for="customMeasurements">Dimensions ou tailles</label>
+              <input type="text" id="customMeasurements" placeholder="Ex. Tour poitrine 96cm, taille 78cm, ou tailles M/L" />
+            </div>
+          </div>
+          <div class="grid-3">
+            <div class="field">
+              <label for="customQty">Quantité (robes)</label>
+              <input type="number" id="customQty" min="1" value="1" />
+            </div>
+            <div class="field">
+              <label for="customAgreedPrice">Prix négocié total (FCFA)</label>
+              <input type="number" id="customAgreedPrice" min="0" value="45000" />
+            </div>
+            <div class="field">
+              <label for="customLeadTime">Délai de confection</label>
+              <input type="text" id="customLeadTime" placeholder="Ex. 10 jours ouvrables" />
+            </div>
+          </div>
+        </div>
+
+        <!-- PAIEMENT -->
+        <div class="grid-2">
+          <div class="field">
+            <label for="advancePaid">Avance reçue (FCFA)</label>
+            <input type="number" id="advancePaid" min="0" value="0" />
+          </div>
+          <div class="field">
+            <label for="orderNotes">Notes complémentaires (optionnel)</label>
+            <input type="text" id="orderNotes" placeholder="Instructions client ou logistique" />
+          </div>
+        </div>
+
+        <div class="calc-bar">
+          <div class="calc-item">
+            <span>Quantité totale</span>
+            <strong id="calcQty">1 robe</strong>
+          </div>
+          <div class="calc-item">
+            <span>Montant total</span>
+            <strong id="calcTotal">25 000 FCFA</strong>
+          </div>
+          <div class="calc-item">
+            <span>Avance reçue</span>
+            <strong id="calcAdvance">0 FCFA</strong>
+          </div>
+          <div class="calc-item">
+            <span>Reste à payer</span>
+            <strong id="calcBalance">25 000 FCFA</strong>
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Enregistrer la commande</button>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">Liste et suivi des commandes</div>
+
+      <div class="filters-bar">
+        <div class="field">
+          <label for="searchInput">Recherche (N°, client, pays, modèle)</label>
+          <input type="text" id="searchInput" placeholder="Ex. CMD-, CLT-014, Bénin..." />
+        </div>
+        <div class="field">
+          <label for="filterType">Filtrer par catégorie</label>
+          <select id="filterType">
+            <option value="ALL">Toutes les catégories</option>
+            <option value="detail">Détail</option>
+            <option value="gros">En gros</option>
+            <option value="personnalisee">Personnalisée</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filterStatus">Filtrer par statut</label>
+          <select id="filterStatus">
+            <option value="ALL">Tous les statuts</option>
+            <option value="Nouvelle commande">Nouvelle commande</option>
+            <option value="En attente de confirmation">En attente de confirmation</option>
+            <option value="Confirmée">Confirmée</option>
+            <option value="En attente de production">En attente de production</option>
+            <option value="En production">En production</option>
+            <option value="Production terminée">Production terminée</option>
+            <option value="En préparation d'expédition">En préparation d'expédition</option>
+            <option value="Expédiée">Expédiée</option>
+            <option value="Livrée">Livrée</option>
+            <option value="Annulée">Annulée</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="orders-list" id="ordersList"></div>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "tallors_afrique_commandes_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+    const STATUSES = [
+      "Nouvelle commande",
+      "En attente de confirmation",
+      "Confirmée",
+      "En attente de production",
+      "En production",
+      "Production terminée",
+      "En préparation d'expédition",
+      "Expédiée",
+      "Livrée",
+      "Annulée"
+    ];
+
+let orders = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+
+    const orderForm = document.getElementById("orderForm");
+    const orderTypeInput = document.getElementById("orderType");
+    const orderNumberInput = document.getElementById("orderNumber");
+    const orderDateInput = document.getElementById("orderDate");
+    const advancePaidInput = document.getElementById("advancePaid");
+    const formFeedback = document.getElementById("formFeedback");
+
+    function formatMoney(val) {
+      const n = Number(val) || 0;
+      return n.toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function generateOrderNumber() {
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      const d = new Date();
+      const ymd = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, "0")}${String(d.getDate()).padStart(2, "0")}`;
+      return `CMD-${ymd}-${rand}`;
+    }
+
+    function todayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function showFeedback(text, type = "success") {
+      formFeedback.textContent = text;
+      formFeedback.className = `msg ${type}`;
+      formFeedback.classList.remove("hidden");
+      setTimeout(() => {
+        formFeedback.classList.add("hidden");
+      }, 4500);
+    }
+
+    function computeOrderSummary() {
+      const type = orderTypeInput.value;
+      const advance = Math.max(0, Number(advancePaidInput.value) || 0);
+      let qty = 0;
+      let total = 0;
+      let itemsSummary = "";
+
+      if (type === "detail") {
+        const model = document.getElementById("detailModel").value.trim() || "Robe";
+        const size = document.getElementById("detailSize").value;
+        const color = document.getElementById("detailColor").value.trim() || "Standard";
+        qty = Math.max(1, Number(document.getElementById("detailQty").value) || 1);
+        const unitPrice = Math.max(0, Number(document.getElementById("detailUnitPrice").value) || 0);
+        total = qty * unitPrice;
+        itemsSummary = `${model} (Taille ${size}, Couleur ${color}) × ${qty}`;
+      } else if (type === "gros") {
+        const dozens = Number(document.getElementById("grosDozens").value) || 0;
+        qty = dozens * 12;
+        const pricePerRobe = Math.max(0, Number(document.getElementById("grosPricePerRobes").value) || 0);
+        total = qty * pricePerRobe;
+        const models = document.getElementById("grosModels").value.trim() || "Assortiment gros";
+        itemsSummary = `${models} — ${dozens} douzaines (${qty} robes)`;
+      } else {
+        qty = Math.max(1, Number(document.getElementById("customQty").value) || 1);
+        total = Math.max(0, Number(document.getElementById("customAgreedPrice").value) || 0);
+        const desc = document.getElementById("customDescription").value.trim() || "Modèle sur mesure";
+        itemsSummary = `${desc.slice(0, 60)} (${qty} robe(s))`;
+      }
+
+      const balance = Math.max(0, total - advance);
+
+      document.getElementById("calcQty").textContent = `${qty} robe(s)`;
+      document.getElementById("calcTotal").textContent = formatMoney(total);
+      document.getElementById("calcAdvance").textContent = formatMoney(advance);
+      document.getElementById("calcBalance").textContent = formatMoney(balance);
+
+      return { type, qty, total, advance, balance, itemsSummary };
+    }
+
+    function setOrderType(type) {
+      orderTypeInput.value = type;
+      document.querySelectorAll(".type-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.type === type);
+      });
+      document.getElementById("boxDetail").classList.toggle("hidden", type !== "detail");
+      document.getElementById("boxGros").classList.toggle("hidden", type !== "gros");
+      document.getElementById("boxCustom").classList.toggle("hidden", type !== "personnalisee");
+      computeOrderSummary();
+    }
+
+    function saveOrders() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(orders));
+      renderStats();
+      renderOrders();
+    }
+
+    function renderStats() {
+      const count = orders.length;
+      const total = orders.reduce((acc, o) => acc + (Number(o.total) || 0), 0);
+      const advance = orders.reduce((acc, o) => acc + (Number(o.advance) || 0), 0);
+      const balance = orders.reduce((acc, o) => acc + (Number(o.balance) || 0), 0);
+
+      document.getElementById("statCount").textContent = count;
+      document.getElementById("statTotal").textContent = formatMoney(total);
+      document.getElementById("statAdvance").textContent = formatMoney(advance);
+      document.getElementById("statBalance").textContent = formatMoney(balance);
+    }
+
+    function getCategoryLabel(type) {
+      if (type === "detail") return "Détail";
+      if (type === "gros") return "En gros";
+      return "Personnalisée";
+    }
+
+    function renderOrders() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const fType = document.getElementById("filterType").value;
+      const fStatus = document.getElementById("filterStatus").value;
+      const listEl = document.getElementById("ordersList");
+
+      const filtered = orders.filter((o) => {
+        if (fType !== "ALL" && o.type !== fType) return false;
+        if (fStatus !== "ALL" && o.status !== fStatus) return false;
+        if (!q) return true;
+        const blob = `${o.orderNumber} ${o.clientId} ${o.destinationCountry} ${o.itemsSummary}`.toLowerCase();
+        return blob.includes(q);
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<p class="hint">Aucune commande enregistrée correspondant aux filtres.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((o) => {
+        const optionsHtml = STATUSES.map(
+          (st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+        ).join("");
+
+        let extraHtml = "";
+        if (o.type === "gros" && o.grosMeta) {
+          extraHtml = `<div><strong>Gros :</strong> ${o.grosMeta.dozens} douz. (${o.qty} robes) • Plan : ${o.grosMeta.plan || "—"} • Livraison : ${o.grosMeta.split}</div>`;
+        } else if (o.type === "personnalisee" && o.customMeta) {
+          extraHtml = `<div><strong>Mesures / Délai :</strong> ${o.customMeta.measurements || "—"} • Délai : ${o.customMeta.leadTime || "—"}</div>`;
+        }
+
+        return `
+          <article class="order-card" data-id="${o.id}">
+            <div class="order-top">
+              <div>
+                <span class="order-num">${o.orderNumber}</span>
+                <span class="badge">${getCategoryLabel(o.type)}</span>
+              </div>
+              <span class="badge">${o.status}</span>
+            </div>
+
+            <div class="order-details">
+              <div><strong>Client :</strong> ${o.clientId}</div>
+              <div><strong>Destination :</strong> ${o.destinationCountry}</div>
+              <div><strong>Enregistrée le :</strong> ${o.orderDate}</div>
+              <div><strong>Livraison prévue :</strong> ${o.deliveryDate}</div>
+              <div><strong>Produits :</strong> ${o.itemsSummary}</div>
+              ${extraHtml}
+              <div><strong>Montant total :</strong> ${formatMoney(o.total)}</div>
+              <div><strong>Avance :</strong> ${formatMoney(o.advance)} • <strong>Reste :</strong> ${formatMoney(o.balance)}</div>
+            </div>
+
+            <div class="order-bottom">
+              <div class="inline-update">
+                <select class="status-select">${optionsHtml}</select>
+                <input type="number" class="advance-input" min="0" value="${o.advance}" title="Mettre à jour l'avance" />
+                <button type="button" class="update-order-btn">Mettre à jour</button>
+              </div>
+              <button type="button" class="danger delete-order-btn">Supprimer</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll(".type-tab").forEach((btn) => {
+      btn.addEventListener("click", () => setOrderType(btn.dataset.type));
+    });
+
+    [
+      "detailModel", "detailSize", "detailColor", "detailQty", "detailUnitPrice",
+      "grosModels", "grosDozens", "grosPricePerRobes", "grosProductionPlan", "grosSplitDelivery",
+      "customDescription", "customRefUrl", "customMeasurements", "customQty", "customAgreedPrice", "customLeadTime",
+      "advancePaid"
+    ].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener("input", computeOrderSummary);
+        el.addEventListener("change", computeOrderSummary);
+      }
+    });
+
+    const refUrlInput = document.getElementById("customRefUrl");
+    const refPreview = document.getElementById("customRefPreview");
+    refUrlInput.addEventListener("input", () => {
+      const url = refUrlInput.value.trim();
+      if (url.startsWith("https://") || url.startsWith("http://")) {
+        refPreview.src = url;
+        refPreview.style.display = "block";
+      } else {
+        refPreview.style.display = "none";
+      }
+    });
+
+    orderForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const summary = computeOrderSummary();
+
+      if (summary.type === "gros") {
+        const dozens = Number(document.getElementById("grosDozens").value) || 0;
+        if (dozens < 48) {
+          showFeedback("Pour une commande en gros, le minimum est de 48 douzaines (576 robes).", "error");
+          return;
+        }
+      }
+
+      const newOrder = {
+        id: String(Date.now()),
+        orderNumber: orderNumberInput.value.trim() || generateOrderNumber(),
+        orderDate: orderDateInput.value || todayISO(),
+        clientId: document.getElementById("clientId").value.trim(),
+        destinationCountry: document.getElementById("destinationCountry").value.trim(),
+        deliveryDate: document.getElementById("deliveryDate").value,
+        status: document.getElementById("orderStatus").value,
+        notes: document.getElementById("orderNotes").value.trim(),
+        ...summary,
+        grosMeta: summary.type === "gros" ? {
+          dozens: Number(document.getElementById("grosDozens").value) || 48,
+          plan: document.getElementById("grosProductionPlan").value.trim(),
+          split: document.getElementById("grosSplitDelivery").value
+        } : null,
+        customMeta: summary.type === "personnalisee" ? {
+          description: document.getElementById("customDescription").value.trim(),
+          refUrl: document.getElementById("customRefUrl").value.trim(),
+          measurements: document.getElementById("customMeasurements").value.trim(),
+          leadTime: document.getElementById("customLeadTime").value.trim()
+        } : null
+      };
+
+      orders.unshift(newOrder);
+      saveOrders();
+
+      orderForm.reset();
+      orderNumberInput.value = generateOrderNumber();
+      orderDateInput.value = todayISO();
+      refPreview.style.display = "none";
+      setOrderType("detail");
+      showFeedback(`Commande ${newOrder.orderNumber} enregistrée avec succès.`, "success");
+    });
+
+    document.getElementById("ordersList").addEventListener("click", (e) => {
+      const card = e.target.closest(".order-card");
+      if (!card) return;
+      const id = card.dataset.id;
+      const idx = orders.findIndex((o) => o.id === id);
+      if (idx === -1) return;
+
+      if (e.target.classList.contains("update-order-btn")) {
+        const nextStatus = card.querySelector(".status-select").value;
+        const nextAdvance = Math.max(0, Number(card.querySelector(".advance-input").value) || 0);
+        const total = Number(orders[idx].total) || 0;
+
+        orders[idx].status = nextStatus;
+        orders[idx].advance = nextAdvance;
+        orders[idx].balance = Math.max(0, total - nextAdvance);
+        saveOrders();
+        showFeedback(`Commande ${orders[idx].orderNumber} mise à jour.`, "success");
+      }
+
+      if (e.target.classList.contains("delete-order-btn")) {
+        orders.splice(idx, 1);
+        saveOrders();
+        showFeedback("Commande supprimée.", "success");
+      }
+    });
+      ["searchInput", "filterType", "filterStatus"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", renderOrders);
+      document.getElementById(id).addEventListener("change", renderOrders);
+    });
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      const current = localStorage.getItem(THEME_KEY) || "dark";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+
+    orderNumberInput.value = generateOrderNumber();
+    orderDateInput.value = todayISO();
+    computeOrderSummary();
+    renderStats();
+    renderOrders();
+  </script>
+</body>
+</html>
