@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Documents & Export PDF</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    header.app-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    textarea {
+      min-height: 75px;
+      resize: vertical;
+    }
+
+    /* APERÇU DOCUMENT PDF */
+    .doc-paper {
+      background: #ffffff;
+      color: #0f172a;
+      border-radius: 12px;
+      padding: 24px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .doc-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+    }
+
+    .doc-brand {
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: #07192f;
+    }
+
+    .doc-ref {
+      text-align: right;
+      font-size: 0.88rem;
+    }
+
+    .doc-ref strong {
+      font-size: 1rem;
+      color: #8a6409;
+    }
+
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+    }
+
+    .doc-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.86rem;
+    }
+
+    .doc-summary {
+      margin-top: 14px;
+      border-top: 1px solid #cbd5e1;
+      padding-top: 12px;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+
+    .doc-summary-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .doc-foot {
+      margin-top: 22px;
+      padding-top: 10px;
+      border-top: 1px solid #e2e8f0;
+      font-size: 0.78rem;
+      color: #475569;
+      text-align: center;
+    }
+
+    .archive-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .archive-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .panel {
+        border: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+        box-shadow: none !important;
+      }
+      .doc-paper {
+        border: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="app-header no-print">
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — DOCUMENTS & EXPORT PDF</h1>
+        <p>Devis • Bon de commande • Facture • Reçu • Bon de livraison • Expédition • Relevé client</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine</a>
+        <a href="commandes.html" class="btn-link">📦 Commandes</a>
+        <a href="clients.html" class="btn-link">👥 Clients</a>
+        <a href="finance.html" class="btn-link">💰 Finance</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <div id="feedbackMsg" class="msg hidden no-print"></div>
+
+    <!-- FORMULAIRE DE GÉNÉRATION -->
+    <section class="panel no-print">
+      <div class="panel-title">Paramétrer et générer un document officiel</div>
+      <form id="docGeneratorForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="docType">Type de document</label>
+            <select id="docType">
+              <option value="Devis">Devis</option>
+              <option value="Bon de commande">Bon de commande</option>
+              <option value="Facture">Facture</option>
+              <option value="Reçu de paiement">Reçu de paiement</option>
+              <option value="Bon de livraison">Bon de livraison</option>
+              <option value="Document d'expédition">Document d'expédition</option>
+              <option value="Relevé client">Relevé client</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="docRefInput">Numéro de référence (auto-généré ou modifiable)</label>
+            <input type="text" id="docRefInput" required />
+          </div>
+          <div class="field">
+            <label for="docDateInput">Date d'émission</label>
+            <input type="date" id="docDateInput" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="clientPresetSelect">Pré-remplir depuis une fiche client (optionnel)</label>
+            <select id="clientPresetSelect">
+              <option value="">-- Saisie manuelle --</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="docRecipientName">Client / Destinataire</label>
+            <input type="text" id="docRecipientName" placeholder="Nom complet ou société" required />
+          </div>
+          <div class="field">
+            <label for="docRecipientContact">Téléphone / Adresse / Destination</label>
+            <input type="text" id="docRecipientContact" placeholder="Ex. +229 ... • Cotonou / Livraison" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="docDetailsInput">Désignation des articles / opérations / détails d'expédition ou relevé</label>
+          <textarea id="docDetailsInput" placeholder="Ex. 20 Robes Bazin Royal (M/L) • Réf. commande CMD-104 • Mode de règlement..." required></textarea>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="docAmountTotal">Montant total / opération (FCFA)</label>
+            <input type="number" id="docAmountTotal" min="0" value="100000" required />
+          </div>
+          <div class="field">
+            <label for="docAmountPaid">Montant réglé / encaissé (FCFA)</label>
+            <input type="number" id="docAmountPaid" min="0" value="50000" required />
+          </div>
+          <div class="field">
+            <label for="docExtraInfo">Mode de paiement / Transporteur / Validité</label>
+            <input type="text" id="docExtraInfo" placeholder="Ex. Mobile Money • Validité 15 jours" />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px;">
+          <button type="submit" class="primary">Enregistrer & actualiser l'aperçu</button>
+          <button type="button" id="newRefBtn">Nouveau N° référence</button>
+          <button type="button" id="exportPdfBtn" class="primary">📄 Télécharger / Imprimer en PDF</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- APERÇU DU DOCUMENT PRÊT POUR LE PDF -->
+    <section class="panel">
+      <div class="panel-title no-print">Aperçu du document (prêt pour export PDF)</div>
+      <div class="doc-paper" id="docPaperPreview">
+        <div class="doc-top">
+          <div>
+            <div class="doc-brand">TALLORS AFRIQUE</div>
+            <div style="font-size:0.8rem; color:#475569;">Haute Couture • Prêt-à-Porter • Confection & Distribution</div>
+          </div>
+          <div class="doc-ref">
+            <div id="prevDocType" style="font-weight:800; text-transform:uppercase;">DEVIS</div>
+            <div>Réf. : <strong id="prevDocRef">DEV-0000</strong></div>
+            <div style="font-size:0.8rem; color:#475569;">Date : <span id="prevDocDate">—</span></div>
+          </div>
+        </div>
+
+        <div class="doc-meta-grid">
+          <div class="doc-box">
+            <div style="font-weight:700; margin-bottom:4px;">Destinataire / Client</div>
+            <div id="prevRecipientName" style="font-weight:700;">—</div>
+            <div id="prevRecipientContact" style="color:#475569; margin-top:2px;">—</div>
+          </div>
+          <div class="doc-box">
+            <div style="font-weight:700; margin-bottom:4px;">Informations complémentaires</div>
+            <div id="prevExtraInfo">—</div>
+          </div>
+        </div>
+
+        <div class="doc-box">
+          <div style="font-weight:700; margin-bottom:6px;">Détails de l'opération / prestations</div>
+          <div id="prevDetails" style="white-space:pre-line;">—</div>
+        </div>
+
+        <div class="doc-summary">
+          <div class="doc-summary-row">
+            <span>Montant total / opération :</span>
+            <strong id="prevTotal">0 FCFA</strong>
+          </div>
+          <div class="doc-summary-row">
+            <span>Montant réglé / encaissé :</span>
+            <strong id="prevPaid">0 FCFA</strong>
+          </div>
+          <div class="doc-summary-row">
+            <span>Solde / Reste à régler :</span>
+            <strong id="prevBalance">0 FCFA</strong>
+          </div>
+        </div>
+
+        <div class="doc-foot">
+          Document généré par TALLORS AFRIQUE • Référence officielle : <span id="prevFootRef">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HISTORIQUE DES DOCUMENTS GÉNÉRÉS -->
+    <section class="panel no-print">
+      <div class="panel-title">Documents générés récemment</div>
+      <div class="archive-list" id="docsArchiveList"></div>
+    </section>
+  </div>
+
+  <script>
+    const DOCS_KEY = "tallors_afrique_documents_v1";
+    const CLIENTS_KEY = "tallors_afrique_clients_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+
+    const PREFIX_MAP = {
+      "Devis": "DEV",
+      "Bon de commande": "BDC",
+      "Facture": "FAC",
+      "Reçu de paiement": "REC",
+      "Bon de livraison": "BDL",
+      "Document d'expédition": "EXP",
+      "Relevé client": "REL"
+    };
+
+    let savedDocs = JSON.parse(localStorage.getItem(DOCS_KEY) || "[]");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    function todayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function formatMoney(n) {
+      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showMsg(text) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = "msg success";
+      feedbackMsg.classList.remove("hidden");
+      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+    }
+
+    function buildRefNumber(docType) {
+      const prefix = PREFIX_MAP[docType] || "DOC";
+      const d = todayISO().replace(/-/g, "");
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      return `${prefix}-${d}-${rand}`;
+    }
+
+    function getCurrentFormData() {
+      const docType = document.getElementById("docType").value;
+      const docRef = document.getElementById("docRefInput").value.trim() || buildRefNumber(docType);
+      const docDate = document.getElementById("docDateInput").value || todayISO();
+      const recipientName = document.getElementById("docRecipientName").value.trim() || "—";
+      const recipientContact = document.getElementById("docRecipientContact").value.trim() || "—";
+      const details = document.getElementById("docDetailsInput").value.trim() || "—";
+      const total = Math.max(0, Number(document.getElementById("docAmountTotal").value) || 0);
+      const paid = Math.max(0, Number(document.getElementById("docAmountPaid").value) || 0);
+      const balance = Math.max(0, total - paid);
+      const extraInfo = document.getElementById("docExtraInfo").value.trim() || "—";
+
+      return {
+        id: "DOC-" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        docType,
+        docRef,
+        docDate,
+        recipientName,
+        recipientContact,
+        details,
+        total,
+        paid,
+        balance,
+        extraInfo
+      };
+    }
+
+    function updatePreviewFromForm() {
+      const d = getCurrentFormData();
+      document.getElementById("prevDocType").textContent = d.docType;
+      document.getElementById("prevDocRef").textContent = d.docRef;
+      document.getElementById("prevDocDate").textContent = d.docDate;
+      document.getElementById("prevRecipientName").textContent = d.recipientName;
+      document.getElementById("prevRecipientContact").textContent = d.recipientContact;
+      document.getElementById("prevExtraInfo").textContent = d.extraInfo;
+      document.getElementById("prevDetails").textContent = d.details;
+      document.getElementById("prevTotal").textContent = formatMoney(d.total);
+      document.getElementById("prevPaid").textContent = formatMoney(d.paid);
+      document.getElementById("prevBalance").textContent = formatMoney(d.balance);
+      document.getElementById("prevFootRef").textContent = d.docRef;
+    }
+
+    function loadClientPresets() {
+      const sel = document.getElementById("clientPresetSelect");
+      let clients = [];
+      try {
+        clients = JSON.parse(localStorage.getItem(CLIENTS_KEY) || "[]");
+      } catch {
+        clients = [];
+      }
+      sel.innerHTML = `<option value="">-- Saisie manuelle --</option>` +
+        clients.map((c, i) => `<option value="${i}">${c.fullName} (${c.type} • ${c.city})</option>`).join("");
+
+      sel.addEventListener("change", () => {
+        const idx = Number(sel.value);
+        if (sel.value === "" || !clients[idx]) return;
+        const c = clients[idx];
+        document.getElementById("docRecipientName").value = c.fullName;
+        document.getElementById("docRecipientContact").value = `${c.phone} • ${c.address} (${c.city}, ${c.country})`;
+        document.getElementById("docAmountTotal").value = Number(c.balance) || 0;
+        document.getElementById("docAmountPaid").value = 0;
+        updatePreviewFromForm();
+      });
+    }
+
+    document.getElementById("docType").addEventListener("change", (e) => {
+      document.getElementById("docRefInput").value = buildRefNumber(e.target.value);
+      updatePreviewFromForm();
+    });
+
+    document.getElementById("newRefBtn").addEventListener("click", () => {
+      const docType = document.getElementById("docType").value;
+      document.getElementById("docRefInput").value = buildRefNumber(docType);
+      updatePreviewFromForm();
+    });
+
+    ["docRefInput", "docDateInput", "docRecipientName", "docRecipientContact", "docDetailsInput", "docAmountTotal", "docAmountPaid", "docExtraInfo"]
+      .forEach((id) => {
+        document.getElementById(id).addEventListener("input", updatePreviewFromForm);
+      });
+
+    function saveDocsArchive() {
+      localStorage.setItem(DOCS_KEY, JSON.stringify(savedDocs));
+      renderArchive();
+    }
+
+    document.getElementById("docGeneratorForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const d = getCurrentFormData();
+      savedDocs.unshift(d);
+      if (savedDocs.length > 50) savedDocs = savedDocs.slice(0, 50);
+      saveDocsArchive();
+      updatePreviewFromForm();
+      showMsg(`Document ${d.docRef} (${d.docType}) enregistré.`);
+    });
+
+    document.getElementById("exportPdfBtn").addEventListener("click", () => {
+      updatePreviewFromForm();
+      window.print();
+    });
+
+    function renderArchive() {
+      const list = document.getElementById("docsArchiveList");
+      if (!savedDocs.length) {
+        list.innerHTML = `<p class="hint">Aucun document archivé pour le moment.</p>`;
+        return;
+      }
+      list.innerHTML = savedDocs.map((d) => `
+        <div class="archive-item" data-id="${d.id}">
+          <div>
+            <span class="badge">${d.docType}</span>
+            <strong style="margin-left:6px;">${d.docRef}</strong>
+            <div class="hint" style="margin-top:4px;">
+              ${d.docDate} • Destinataire : ${d.recipientName} • Total : ${formatMoney(d.total)} • Solde : ${formatMoney(d.balance)}
+            </div>
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="load-doc-btn">Charger & PDF</button>
+            <button type="button" class="danger del-doc-btn">Supprimer</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("docsArchiveList").addEventListener("click", (e) => {
+      const row = e.target.closest(".archive-item");
+      if (!row) return;
+      const idx = savedDocs.findIndex((d) => d.id === row.dataset.id);
+      if (idx === -1) return;
+      const d = savedDocs[idx];
+
+if (e.target.classList.contains("load-doc-btn")) {
+        document.getElementById("docType").value = d.docType;
+        document.getElementById("docRefInput").value = d.docRef;
+        document.getElementById("docDateInput").value = d.docDate;
+        document.getElementById("docRecipientName").value = d.recipientName === "—" ? "" : d.recipientName;
+        document.getElementById("docRecipientContact").value = d.recipientContact === "—" ? "" : d.recipientContact;
+        document.getElementById("docDetailsInput").value = d.details === "—" ? "" : d.details;
+        document.getElementById("docAmountTotal").value = d.total;
+        document.getElementById("docAmountPaid").value = d.paid;
+        document.getElementById("docExtraInfo").value = d.extraInfo === "—" ? "" : d.extraInfo;
+        updatePreviewFromForm();
+        window.print();
+      } else if (e.target.classList.contains("del-doc-btn")) {
+        savedDocs.splice(idx, 1);
+        saveDocsArchive();
+        showMsg("Document retiré de l'historique.");
+      }
+    });
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
+    });
+
+    const initialType = document.getElementById("docType").value;
+    document.getElementById("docRefInput").value = buildRefNumber(initialType);
+    document.getElementById("docDateInput").value = todayISO();
+    loadClientPresets();
+    updatePreviewFromForm();
+    renderArchive();
+  </script>
+</body>
+</html>
