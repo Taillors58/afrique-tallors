@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Stock & Mouvements</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .alert-box {
+      background: rgba(217, 119, 6, 0.16);
+      border: 1px solid rgba(217, 119, 6, 0.5);
+      color: #fde68a;
+      border-radius: 11px;
+      padding: 12px;
+      margin-bottom: 14px;
+      font-size: 0.84rem;
+    }
+
+    body.light-mode .alert-box {
+      color: #78350f;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 12px;
+    }
+
+    .item-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px;
+    }
+
+    .item-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .item-title {
+      font-weight: 800;
+      color: var(--gold-light);
+      font-size: 0.96rem;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .badge.low {
+      background: rgba(220, 38, 38, 0.22);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.5);
+    }
+
+    .states-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin: 8px 0;
+      font-size: 0.82rem;
+    }
+
+    .state-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .item-meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .item-meta strong {
+      color: var(--text);
+    }
+
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .audit-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      margin-top: 10px;
+      font-size: 0.84rem;
+    }
+
+    .history-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .history-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 0.82rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.error {
+      background: rgba(220, 38, 38, 0.18);
+      border: 1px solid rgba(220, 38, 38, 0.5);
+      color: #fecaca;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — STOCK & MOUVEMENTS</h1>
+        <p>Disponibles • Réservés • En production • Expédiés • Alertes • Inventaire • Valorisation</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine</a>
+        <a href="commandes.html" class="btn-link">📦 Commandes</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Disponibles</div>
+        <div class="stat-value" id="statAvailable">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Réservés</div>
+        <div class="stat-value" id="statReserved">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">En production</div>
+        <div class="stat-value" id="statProduction">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Expédiés</div>
+        <div class="stat-value" id="statShipped">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Valorisation (Dispo + Rés.)</div>
+        <div class="stat-value" id="statValuation">0 FCFA</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Alertes stock faible</div>
+        <div class="stat-value" id="statAlerts">0</div>
+      </div>
+    </section>
+
+    <div id="lowStockAlertBox" class="alert-box hidden"></div>
+    <div id="feedbackMsg" class="msg hidden"></div>
+
+    <!-- FORMULAIRE MOUVEMENT / CREATION ARTICLE -->
+    <section class="panel">
+      <div class="panel-title">Enregistrer un mouvement de stock (Entrée / Sortie / Réservation / Production / Expédition)</div>
+
+      <form id="movementForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="modelName">Modèle</label>
+            <input type="text" id="modelName" placeholder="Ex. Robe Bazin Royal" required />
+          </div>
+          <div class="field">
+            <label for="sizeVal">Taille</label>
+            <select id="sizeVal">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="colorVal">Couleur</label>
+            <input type="text" id="colorVal" placeholder="Ex. Bleu Roi" required />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="movementType">Type de mouvement</label>
+            <select id="movementType">
+              <option value="entree_dispo">Entrée → Disponible</option>
+              <option value="entree_prod">Entrée → En production</option>
+              <option value="fin_prod_dispo">Fin production → Disponible</option>
+              <option value="reserver">Réserver (Disponible → Réservé)</option>
+              <option value="liberer_resa">Annuler réservation (Réservé → Disponible)</option>
+              <option value="expedier_resa">Expédier une réservation (Réservé → Expédié)</option>
+              <option value="vente_expedier">Vente / Sortie validée directe → Expédié</option>
+              <option value="sortie_perte">Sortie / Déduction définitive (Disponible)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="qtyVal">Quantité (pièces)</label>
+            <input type="number" id="qtyVal" min="1" value="1" required />
+          </div>
+          <div class="field">
+            <label for="unitCostVal">Coût unitaire (FCFA)</label>
+            <input type="number" id="unitCostVal" min="0" value="15000" required />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="field">
+            <label for="minAlertVal">Seuil d'alerte stock faible (pièces disponibles)</label>
+            <input type="number" id="minAlertVal" min="0" value="5" required />
+          </div>
+          <div class="field">
+            <label for="refNoteVal">Référence / Motif (ex. CMD-..., Lot atelier...)</label>
+            <input type="text" id="refNoteVal" placeholder="Ex. Réapprovisionnement ou Commande #104" />
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Valider le mouvement</button>
+      </form>
+    </section>
+
+    <!-- STOCK PAR ARTICLE -->
+    <section class="panel">
+      <div class="panel-title">État du stock par modèle, taille et couleur</div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="stockSearch">Rechercher (modèle, taille, couleur)</label>
+          <input type="text" id="stockSearch" placeholder="Ex. Royal, M, Bleu..." />
+        </div>
+        <div class="field">
+          <label for="onlyAlertsFilter">Filtre alerte</label>
+          <select id="onlyAlertsFilter">
+            <option value="all">Tous les articles</option>
+            <option value="low">Stock faible uniquement</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="cards-grid" id="stockCardsGrid"></div>
+    </section>
+
+    <!-- INVENTAIRE PHYSIQUE -->
+    <section class="panel">
+      <div class="panel-title">Inventaire physique & contrôle des écarts</div>
+      <form id="auditForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="auditItemSelect">Article à contrôler</label>
+            <select id="auditItemSelect"></select>
+          </div>
+          <div class="field">
+            <label for="auditPhysicalAvailable">Quantité physique comptée (Disponible)</label>
+            <input type="number" id="auditPhysicalAvailable" min="0" value="0" required />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <button type="submit" class="primary">Calculer l'écart & ajuster</button>
+          </div>
+        </div>
+      </form>
+      <div id="auditResultBox" class="audit-box hidden"></div>
+    </section>
+
+    <!-- HISTORIQUE DES MOUVEMENTS -->
+    <section class="panel">
+      <div class="panel-title">Historique des mouvements</div>
+      <div class="history-list" id="historyList"></div>
+    </section>
+  </div>
+
+  <script>
+    const STOCK_KEY = "tallors_afrique_stock_v1";
+    const MOVES_KEY = "tallors_afrique_stock_moves_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+
+    let items = JSON.parse(localStorage.getItem(STOCK_KEY) || "[]");
+    let moves = JSON.parse(localStorage.getItem(MOVES_KEY) || "[]");
+
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    function formatMoney(n) {
+      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showMsg(text, type = "success") {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = `msg ${type}`;
+      feedbackMsg.classList.remove("hidden");
+      setTimeout(() => feedbackMsg.classList.add("hidden"), 4500);
+    }
+
+    function makeKey(model, size, color) {
+      return `${model.trim().toLowerCase()}__${size.trim().toLowerCase()}__${color.trim().toLowerCase()}`;
+    }
+
+    function findOrCreateItem(model, size, color, unitCost, minAlert) {
+      const key = makeKey(model, size, color);
+      let found = items.find((it) => it.key === key);
+      if (!found) {
+        found = {
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+          key,
+          model: model.trim(),
+          size: size.trim(),
+          color: color.trim(),
+          available: 0,
+          reserved: 0,
+          inProduction: 0,
+          shipped: 0,
+          unitCost: Number(unitCost) || 0,
+          minAlert: Number(minAlert) ?? 5
+        };
+        items.push(found);
+      } else {
+        if (unitCost !== undefined && unitCost !== "" && Number(unitCost) >= 0) {
+          found.unitCost = Number(unitCost);
+        }
+        if (minAlert !== undefined && minAlert !== "" && Number(minAlert) >= 0) {
+          found.minAlert = Number(minAlert);
+        }
+      }
+      return found;
+    }
+
+    function persistAll() {
+      localStorage.setItem(STOCK_KEY, JSON.stringify(items));
+      localStorage.setItem(MOVES_KEY, JSON.stringify(moves));
+      renderAll();
+    }
+
+    function recordMove(label, item, qty, note) {
+      moves.unshift({
+        id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 6),
+        date: new Date().toLocaleString("fr-FR"),
+        label,
+        model: item.model,
+        size: item.size,
+        color: item.color,
+        qty,
+        note: note || "—"
+      });
+      if (moves.length > 200) moves = moves.slice(0, 200);
+    }
+
+    document.getElementById("movementForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const model = document.getElementById("modelName").value.trim();
+      const size = document.getElementById("sizeVal").value;
+      const color = document.getElementById("colorVal").value.trim();
+      const mType = document.getElementById("movementType").value;
+      const qty = Math.max(1, Number(document.getElementById("qtyVal").value) || 1);
+      const unitCost = Math.max(0, Number(document.getElementById("unitCostVal").value) || 0);
+      const minAlert = Math.max(0, Number(document.getElementById("minAlertVal").value) || 0);
+      const note = document.getElementById("refNoteVal").value.trim();
+
+      const item = findOrCreateItem(model, size, color, unitCost, minAlert);
+
+      if (mType === "entree_dispo") {
+        item.available += qty;
+        recordMove("Entrée → Disponible", item, qty, note);
+      } else if (mType === "entree_prod") {
+        item.inProduction += qty;
+        recordMove("Entrée → En production", item, qty, note);
+      } else if (mType === "fin_prod_dispo") {
+        if (item.inProduction < qty) {
+          showMsg("Quantité supérieure aux pièces actuellement en production pour cet article.", "error");
+          return;
+        }
+        item.inProduction -= qty;
+        item.available += qty;
+        recordMove("Fin production → Disponible", item, qty, note);
+      } else if (mType === "reserver") {
+        if (item.available < qty) {
+          showMsg("Stock disponible insuffisant pour effectuer cette réservation.", "error");
+          return;
+        }
+        item.available -= qty;
+        item.reserved += qty;
+        recordMove("Réservation (Disponible → Réservé)", item, qty, note);
+      } else if (mType === "liberer_resa") {
+        if (item.reserved < qty) {
+          showMsg("Quantité réservée insuffisante pour annuler cette réservation.", "error");
+          return;
+        }
+        item.reserved -= qty;
+        item.available += qty;
+        recordMove("Annulation réservation (Réservé → Disponible)", item, qty, note);
+      } else if (mType === "expedier_resa") {
+        if (item.reserved < qty) {
+          showMsg("Quantité réservée insuffisante pour expédier cette réservation.", "error");
+          return;
+        }
+        item.reserved -= qty;
+        item.shipped += qty;
+        recordMove("Expédition réservation (Réservé → Expédié)", item, qty, note);
+      } else if (mType === "vente_expedier") {
+        if (item.available < qty) {
+          showMsg("Stock disponible insuffisant pour cette vente / sortie.", "error");
+          return;
+        }
+        item.available -= qty;
+        item.shipped += qty;
+        recordMove("Vente / Sortie validée → Expédié", item, qty, note);
+      } else if (mType === "sortie_perte") {
+        if (item.available < qty) {
+          showMsg("Stock disponible insuffisant pour cette sortie / déduction.", "error");
+          return;
+        }
+        item.available -= qty;
+        recordMove("Sortie / Déduction (Disponible)", item, qty, note);
+      }
+
+      persistAll();
+      document.getElementById("qtyVal").value = 1;
+      document.getElementById("refNoteVal").value = "";
+      showMsg(`Mouvement enregistré pour ${item.model} (${item.size} / ${item.color}).`, "success");
+    });
+
+    document.getElementById("auditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const id = document.getElementById("auditItemSelect").value;
+      const item = items.find((it) => it.id === id);
+      if (!item) {
+        showMsg("Aucun article sélectionné pour l'inventaire physique.", "error");
+        return;
+      }
+
+      const physical = Math.max(0, Number(document.getElementById("auditPhysicalAvailable").value) || 0);
+      const theoretical = Number(item.available) || 0;
+      const diff = physical - theoretical;
+
+      item.available = physical;
+      recordMove(
+        `Inventaire physique (Écart : ${diff >= 0 ? "+" + diff : diff})`,
+        item,
+        physical,
+        `Théorique : ${theoretical}, Compté : ${physical}`
+      );
+      persistAll();
+
+      const box = document.getElementById("auditResultBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `
+        <strong>Résultat d'inventaire — ${item.model} (${item.size} / ${item.color}) :</strong><br />
+        Stock théorique avant contrôle : <strong>${theoretical}</strong> •
+        Stock physique compté : <strong>${physical}</strong> •
+        Écart constaté : <strong>${diff >= 0 ? "+" + diff : diff}</strong>.
+        Le stock disponible a été ajusté à <strong>${physical}</strong>.
+      `;
+      showMsg("Inventaire physique enregistré et écart calculé.", "success");
+    });
+
+    function renderStats() {
+      const available = items.reduce((s, i) => s + (Number(i.available) || 0), 0);
+      const reserved = items.reduce((s, i) => s + (Number(i.reserved) || 0), 0);
+      const production = items.reduce((s, i) => s + (Number(i.inProduction) || 0), 0);
+      const shipped = items.reduce((s, i) => s + (Number(i.shipped) || 0), 0);
+      const valuation = items.reduce(
+        (s, i) => s + ((Number(i.available) || 0) + (Number(i.reserved) || 0)) * (Number(i.unitCost) || 0),
+        0
+      );
+      const lowItems = items.filter((i) => (Number(i.available) || 0) <= (Number(i.minAlert) || 0));
+
+      document.getElementById("statAvailable").textContent = available;
+      document.getElementById("statReserved").textContent = reserved;
+      document.getElementById("statProduction").textContent = production;
+      document.getElementById("statShipped").textContent = shipped;
+      document.getElementById("statValuation").textContent = formatMoney(valuation);
+      document.getElementById("statAlerts").textContent = lowItems.length;
+
+      const alertBox = document.getElementById("lowStockAlertBox");
+      if (lowItems.length > 0) {
+        alertBox.classList.remove("hidden");
+        const labels = lowItems.map(
+          (i) => `${i.model} (${i.size}/${i.color}) : ${i.available} dispo (seuil ${i.minAlert})`
+        );
+        alertBox.innerHTML = `<strong>⚠️ Alertes stock faible (${lowItems.length}) :</strong> ${labels.join(" • ")}`;
+      } else {
+        alertBox.classList.add("hidden");
+      }
+    }
+
+    function renderStockCards() {
+      const q = document.getElementById("stockSearch").value.trim().toLowerCase();
+      const alertMode = document.getElementById("onlyAlertsFilter").value;
+      const grid = document.getElementById("stockCardsGrid");
+
+      const filtered = items.filter((i) => {
+        const isLow = (Number(i.available) || 0) <= (Number(i.minAlert) || 0);
+        if (alertMode === "low" && !isLow) return false;
+        if (!q) return true;
+        return `${i.model} ${i.size} ${i.color}`.toLowerCase().includes(q);
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<p class="hint">Aucun article en stock pour ce filtre.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((i) => {
+        const isLow = (Number(i.available) || 0) <= (Number(i.minAlert) || 0);
+        const valDispoRes = ((Number(i.available) || 0) + (Number(i.reserved) || 0)) * (Number(i.unitCost) || 0);
+
+        return `
+          <article class="item-card" data-id="${i.id}">
+            <div class="item-head">
+              <div>
+                <div class="item-title">${i.model}</div>
+                <div class="hint">Taille : <strong>${i.size}</strong> • Couleur : <strong>${i.color}</strong></div>
+              </div>
+              <span class="badge ${isLow ? "low" : ""}">${isLow ? "Stock faible" : "OK"}</span>
+            </div>
+
+            <div class="states-row">
+              <div class="state-pill"><span>Disponible</span><strong>${i.available}</strong></div>
+              <div class="state-pill"><span>Réservé</span><strong>${i.reserved}</strong></div>
+              <div class="state-pill"><span>En production</span><strong>${i.inProduction}</strong></div>
+              <div class="state-pill"><span>Expédié</span><strong>${i.shipped}</strong></div>
+            </div>
+
+            <div class="item-meta">
+              <div>Coût unitaire : <strong>${formatMoney(i.unitCost)}</strong> • Seuil alerte : <strong>${i.minAlert}</strong></div>
+              <div>Valorisation (Dispo + Rés.) : <strong>${formatMoney(valDispoRes)}</strong></div>
+            </div>
+
+            <div class="item-actions">
+              <button type="button" class="quick-res-btn">+1 Réserver</button>
+              <button type="button" class="quick-ship-btn">+1 Expédier (Rés.)</button>
+              <button type="button" class="danger del-item-btn">Supprimer</button>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderAuditSelect() {
+      const sel = document.getElementById("auditItemSelect");
+      const currentVal = sel.value;
+      if (!items.length) {
+        sel.innerHTML = `<option value="">Aucun article disponible</option>`;
+        return;
+      }
+      sel.innerHTML = items.map(
+        (i) => `<option value="${i.id}">${i.model} — ${i.size} / ${i.color} (Dispo: ${i.available})</option>`
+      ).join("");
+      if (currentVal && items.some((i) => i.id === currentVal)) {
+        sel.value = currentVal;
+      }
+      const selected = items.find((i) => i.id === sel.value) || items[0];
+      document.getElementById("auditPhysicalAvailable").value = selected ? selected.available : 0;
+    }
+
+    document.getElementById("auditItemSelect").addEventListener("change", (e) => {
+      const item = items.find((i) => i.id === e.target.value);
+      if (item) {
+        document.getElementById("auditPhysicalAvailable").value = item.available;
+      }
+    });
+
+    document.getElementById("stockCardsGrid").addEventListener("click", (e) => {
+      const card = e.target.closest(".item-card");
+      if (!card) return;
+      const idx = items.findIndex((i) => i.id === card.dataset.id);
+      if (idx === -1) return;
+      const item = items[idx];
+
+      if (e.target.classList.contains("quick-res-btn")) {
+        if (item.available < 1) {
+          showMsg("Aucune pièce disponible à réserver.", "error");
+          return;
+        }
+        item.available -= 1;
+        item.reserved += 1;
+        recordMove("Réservation rapide (+1)", item, 1, "Action rapide");
+        persistAll();
+      } else if (e.target.classList.contains("quick-ship-btn")) {
+        if (item.reserved < 1) {
+          showMsg("Aucune pièce réservée à expédier.", "error");
+          return;
+        }
+        item.reserved -= 1;
+        item.shipped += 1;
+        recordMove("Expédition rapide (+1)", item, 1, "Action rapide");
+        persistAll();
+      } else if (e.target.classList.contains("del-item-btn")) {
+        items.splice(idx, 1);
+        persistAll();
+        showMsg("Article retiré du stock.", "success");
+      }
+    });
+
+    function renderHistory() {
+      const list = document.getElementById("historyList");
+      if (!moves.length) {
+        list.innerHTML = `<p class="hint">Aucun mouvement enregistré pour le moment.</p>`;
+        return;
+      }
+      list.innerHTML = moves.slice(0, 30).map((m) => `
+        <div class="history-item">
+          <div>
+            <strong>${m.label}</strong> — ${m.model} (${m.size} / ${m.color}) • <strong>${m.qty} pièce(s)</strong>
+            <div class="hint">Réf./Motif : ${m.note}</div>
+          </div>
+          <div class="hint">${m.date}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderStockCards();
+      renderAuditSelect();
+      renderHistory();
+    }
+
+    document.getElementById("stockSearch").addEventListener("input", renderStockCards);
+    document.getElementById("onlyAlertsFilter").addEventListener("change", renderStockCards);
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
