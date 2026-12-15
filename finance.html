@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Finance, Trésorerie & Rapports</title>
+  <style>
+    :root {
+      --bg: #07192f;
+      --surface: #0e243e;
+      --surface-soft: #132e4f;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --gold: #d4af37;
+      --gold-light: #f6df8c;
+      --border: rgba(246, 223, 140, 0.22);
+      --ok: #16a34a;
+      --warn: #d97706;
+      --bad: #dc2626;
+    }
+
+    body.light-mode {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-soft: #eef2f7;
+      --text: #0f172a;
+      --muted: #475569;
+      --gold: #b48a1e;
+      --gold-light: #8a6409;
+      --border: rgba(15, 23, 42, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px;
+      line-height: 1.45;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      color: var(--gold-light);
+      letter-spacing: 0.4px;
+    }
+
+    .brand p {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .btn-link {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      padding: 9px 13px;
+      border-radius: 9px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button.primary {
+      background: var(--gold);
+      color: #07192f;
+      border-color: var(--gold);
+    }
+
+    button.danger {
+      background: rgba(220, 38, 38, 0.15);
+      border-color: rgba(220, 38, 38, 0.45);
+      color: #fca5a5;
+    }
+
+    body.light-mode button.danger {
+      color: #991b1b;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--gold-light);
+      margin-top: 4px;
+    }
+
+    .stat-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .panel-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      margin-bottom: 12px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-size: 0.88rem;
+    }
+
+    .report-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .report-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.84rem;
+    }
+
+    .report-box h3 {
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+    }
+
+    .report-line {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 4px 0;
+      border-bottom: 1px dashed rgba(246, 223, 140, 0.14);
+    }
+
+    .report-line:last-child {
+      border-bottom: none;
+    }
+
+    .tx-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .tx-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: rgba(212, 175, 55, 0.18);
+      color: var(--gold-light);
+      border: 1px solid var(--border);
+    }
+
+    .badge.recette {
+      background: rgba(22, 163, 74, 0.18);
+      color: #bbf7d0;
+      border-color: rgba(22, 163, 74, 0.45);
+    }
+
+    .badge.depense {
+      background: rgba(220, 38, 38, 0.18);
+      color: #fca5a5;
+      border-color: rgba(220, 38, 38, 0.45);
+    }
+
+    .hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .msg {
+      padding: 10px 12px;
+      border-radius: 9px;
+      margin-bottom: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .msg.success {
+      background: rgba(22, 163, 74, 0.18);
+      border: 1px solid rgba(22, 163, 74, 0.5);
+      color: #bbf7d0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1>TALLORS AFRIQUE — FINANCE, TRÉSORERIE & RAPPORTS</h1>
+        <p>Recettes & dépenses • Encaissé vs Commandes enregistrées • Soldes clients & créances • Bénéfices</p>
+      </div>
+      <div class="top-actions">
+        <a href="index.html" class="btn-link">← Vitrine</a>
+        <a href="commandes.html" class="btn-link">📦 Commandes</a>
+        <a href="clients.html" class="btn-link">👥 Clients</a>
+        <a href="production.html" class="btn-link">🧵 Production</a>
+        <button type="button" id="themeToggleBtn">🌙 Thème</button>
+      </div>
+    </header>
+
+    <!-- INDICATEURS CLÉS : DISTINCTION ENCAISSÉ VS COMMANDES ENREGISTRÉES -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Montants encaissés (Recettes)</div>
+        <div class="stat-value" id="statCollected">0 FCFA</div>
+        <div class="stat-sub">Trésorerie réellement reçue</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Commandes enregistrées (CA)</div>
+        <div class="stat-value" id="statOrdersBooked">0 FCFA</div>
+        <div class="stat-sub">Total des commandes saisies</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Dépenses totales</div>
+        <div class="stat-value" id="statExpensesTotal">0 FCFA</div>
+        <div class="stat-sub">Charges & achats enregistrés</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Soldes clients / Créances</div>
+        <div class="stat-value" id="statReceivables">0 FCFA</div>
+        <div class="stat-sub">Restes à payer / soldes clients</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Bénéfice brut estimé</div>
+        <div class="stat-value" id="statGrossProfit">0 FCFA</div>
+        <div class="stat-sub">Encaissé − Coût fabrication</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Bénéfice net estimé</div>
+        <div class="stat-value" id="statNetProfit">0 FCFA</div>
+        <div class="stat-sub">Encaissé − Fabrication − Dépenses</div>
+      </div>
+    </section>
+
+    <div id="feedbackMsg" class="msg hidden"></div>
+
+    <!-- SAISIE RECETTE OU DÉPENSE -->
+    <section class="panel">
+      <div class="panel-title">Enregistrer une recette ou une dépense</div>
+      <form id="financeForm">
+        <div class="grid-3">
+          <div class="field">
+            <label for="txFlow">Type d'opération</label>
+            <select id="txFlow">
+              <option value="recette">Recette (Encaissement)</option>
+              <option value="depense">Dépense (Décaissement)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="txCategory">Catégorie</label>
+            <select id="txCategory"></select>
+          </div>
+          <div class="field">
+            <label for="txMethod">Moyen de paiement</label>
+            <select id="txMethod">
+              <option value="Mobile Money">Mobile Money</option>
+              <option value="Compte bancaire">Compte bancaire</option>
+              <option value="Virement">Virement</option>
+              <option value="Espèces">Espèces</option>
+              <option value="Autre moyen autorisé">Autre moyen autorisé</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="field">
+            <label for="txAmount">Montant (FCFA)</label>
+            <input type="number" id="txAmount" min="1" value="10000" required />
+          </div>
+          <div class="field">
+            <label for="txDate">Date de l'opération</label>
+            <input type="date" id="txDate" required />
+          </div>
+          <div class="field">
+            <label for="txRef">Référence / Libellé</label>
+            <input type="text" id="txRef" placeholder="Ex. CMD-104, Tissu bazin, Transport..." required />
+          </div>
+        </div>
+
+        <button type="submit" class="primary">Enregistrer l'opération financière</button>
+      </form>
+    </section>
+
+    <!-- RAPPORTS QUOTIDIENS & SYNTHÈSE FINANCIÈRE -->
+    <section class="panel">
+      <div class="panel-title">Rapports financiers & suivi quotidien</div>
+
+      <div class="grid-2" style="margin-bottom:12px;">
+        <div class="field">
+          <label for="reportDayInput">Date du rapport quotidien</label>
+          <input type="date" id="reportDayInput" />
+        </div>
+        <div class="field">
+          <label for="manualProdCostInput">Coût de fabrication de référence (FCFA — auto-complété depuis Production si disponible)</label>
+          <input type="number" id="manualProdCostInput" min="0" value="0" />
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <div class="report-box">
+          <h3>Rapport quotidien (<span id="reportDayLabel">—</span>)</h3>
+          <div class="report-line"><span>Recettes quotidiennes (encaissées)</span><strong id="repDailyReceipts">0 FCFA</strong></div>
+          <div class="report-line"><span>Dépenses quotidiennes</span><strong id="repDailyExpenses">0 FCFA</strong></div>
+          <div class="report-line"><span>Solde net du jour</span><strong id="repDailyNet">0 FCFA</strong></div>
+        </div>
+
+        <div class="report-box">
+          <h3>Commandes enregistrées vs Encaissements</h3>
+          <div class="report-line"><span>Commandes enregistrées (CA)</span><strong id="repBookedOrders">0 FCFA</strong></div>
+          <div class="report-line"><span>Montants encaissés (Recettes)</span><strong id="repCollectedTotal">0 FCFA</strong></div>
+          <div class="report-line"><span>Reste à encaisser sur commandes</span><strong id="repUncollectedOrders">0 FCFA</strong></div>
+          <div class="report-line"><span>Soldes clients (fiches clients)</span><strong id="repClientBalances">0 FCFA</strong></div>
+        </div>
+
+        <div class="report-box">
+          <h3>Coûts & Bénéfices estimés</h3>
+          <div class="report-line"><span>Coût de fabrication</span><strong id="repProdCost">0 FCFA</strong></div>
+          <div class="report-line"><span>Dépenses totales</span><strong id="repAllExpenses">0 FCFA</strong></div>
+          <div class="report-line"><span>Bénéfice brut estimé</span><strong id="repGrossProfit">0 FCFA</strong></div>
+          <div class="report-line"><span>Bénéfice net estimé</span><strong id="repNetProfit">0 FCFA</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- JOURNAL DES OPÉRATIONS -->
+    <section class="panel">
+      <div class="panel-title">Journal des recettes & dépenses</div>
+      <div class="tx-list" id="txList"></div>
+    </section>
+  </div>
+
+  <script>
+    const FINANCE_KEY = "tallors_afrique_finance_v1";
+    const ORDERS_KEY = "tallors_afrique_commandes_v1";
+    const CLIENTS_KEY = "tallors_afrique_clients_v1";
+    const PROD_KEY = "tallors_afrique_production_v1";
+    const THEME_KEY = "tallors_afrique_theme_v1";
+
+    const RECETTE_CATS = [
+      "Vente au détail",
+      "Vente en gros",
+      "Avance",
+      "Paiement complémentaire",
+      "Paiement partenaire"
+    ];
+
+    const DEPENSE_CATS = [
+      "Matières premières",
+      "Main-d'œuvre",
+      "Transport",
+      "Fonctionnement",
+      "Entretien des machines",
+      "Autres charges"
+    ];
+
+    let transactions = JSON.parse(localStorage.getItem(FINANCE_KEY) || "[]");
+    const feedbackMsg = document.getElementById("feedbackMsg");
+
+    function todayISO() {
+      return new Date().toISOString().split("T")[0];
+    }
+
+    function formatMoney(n) {
+      return (Number(n) || 0).toLocaleString("fr-FR") + " FCFA";
+    }
+
+    function showMsg(text) {
+      feedbackMsg.textContent = text;
+      feedbackMsg.className = "msg success";
+      feedbackMsg.classList.remove("hidden");
+      setTimeout(() => feedbackMsg.classList.add("hidden"), 4000);
+    }
+
+    function populateCategories() {
+      const flow = document.getElementById("txFlow").value;
+      const sel = document.getElementById("txCategory");
+      const list = flow === "recette" ? RECETTE_CATS : DEPENSE_CATS;
+      sel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
+    }
+
+    document.getElementById("txFlow").addEventListener("change", populateCategories);
+
+    function safeRead(key) {
+      try {
+        return JSON.parse(localStorage.getItem(key) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function getProductionCostFromModule() {
+      const prodOrders = safeRead(PROD_KEY);
+      return prodOrders.reduce((s, o) => s + (Number(o.productionCost) || 0), 0);
+    }
+
+    function saveTransactions() {
+      localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
+      renderAll();
+    }
+
+    document.getElementById("financeForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const tx = {
+        id: "FIN-" + Math.floor(1000 + Math.random() * 9000),
+        flow: document.getElementById("txFlow").value,
+        category: document.getElementById("txCategory").value,
+        method: document.getElementById("txMethod").value,
+        amount: Math.max(1, Number(document.getElementById("txAmount").value) || 1),
+        date: document.getElementById("txDate").value || todayISO(),
+        ref: document.getElementById("txRef").value.trim()
+      };
+
+      transactions.unshift(tx);
+      saveTransactions();
+      document.getElementById("txRef").value = "";
+      showMsg(`Opération ${tx.id} enregistrée.`);
+    });
+
+    document.getElementById("txList").addEventListener("click", (e) => {
+      if (!e.target.classList.contains("del-tx-btn")) return;
+      const item = e.target.closest(".tx-item");
+      if (!item) return;
+      const idx = transactions.findIndex((t) => t.id === item.dataset.id);
+      if (idx === -1) return;
+      transactions.splice(idx, 1);
+      saveTransactions();
+      showMsg("Opération supprimée.");
+    });
+
+    function renderAll() {
+      const selectedDay = document.getElementById("reportDayInput").value || todayISO();
+      document.getElementById("reportDayLabel").textContent = selectedDay;
+
+      const collectedTotal = transactions
+        .filter((t) => t.flow === "recette")
+        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      const expensesTotal = transactions
+        .filter((t) => t.flow === "depense")
+        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      const dailyReceipts = transactions
+        .filter((t) => t.flow === "recette" && t.date === selectedDay)
+        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      const dailyExpenses = transactions
+        .filter((t) => t.flow === "depense" && t.date === selectedDay)
+        .reduce((s, t) => s + (Number(t.amount) || 0), 0);
+
+      const orders = safeRead(ORDERS_KEY);
+      const bookedOrdersTotal = orders.reduce((s, o) => s + (Number(o.total) || 0), 0);
+      const uncollectedOrdersTotal = orders.reduce((s, o) => s + (Number(o.remaining) || 0), 0);
+
+      const clients = safeRead(CLIENTS_KEY);
+      const clientBalancesTotal = clients.reduce((s, c) => s + (Number(c.balance) || 0), 0);
+      const receivablesTotal = Math.max(clientBalancesTotal, uncollectedOrdersTotal);
+
+      const prodModuleCost = getProductionCostFromModule();
+      const manualInput = document.getElementById("manualProdCostInput");
+      if (prodModuleCost > 0 && Number(manualInput.value) === 0) {
+        manualInput.value = prodModuleCost;
+      }
+      const prodCost = Math.max(0, Number(manualInput.value) || 0);
+
+      const grossProfit = collectedTotal - prodCost;
+      const netProfit = collectedTotal - prodCost - expensesTotal;
+
+      document.getElementById("statCollected").textContent = formatMoney(collectedTotal);
+      document.getElementById("statOrdersBooked").textContent = formatMoney(bookedOrdersTotal);
+      document.getElementById("statExpensesTotal").textContent = formatMoney(expensesTotal);
+      document.getElementById("statReceivables").textContent = formatMoney(receivablesTotal);
+      document.getElementById("statGrossProfit").textContent = formatMoney(grossProfit);
+      document.getElementById("statNetProfit").textContent = formatMoney(netProfit);
+
+      document.getElementById("repDailyReceipts").textContent = formatMoney(dailyReceipts);
+      document.getElementById("repDailyExpenses").textContent = formatMoney(dailyExpenses);
+      document.getElementById("repDailyNet").textContent = formatMoney(dailyReceipts - dailyExpenses);
+
+      document.getElementById("repBookedOrders").textContent = formatMoney(bookedOrdersTotal);
+      document.getElementById("repCollectedTotal").textContent = formatMoney(collectedTotal);
+      document.getElementById("repUncollectedOrders").textContent = formatMoney(uncollectedOrdersTotal);
+      document.getElementById("repClientBalances").textContent = formatMoney(clientBalancesTotal);
+
+      document.getElementById("repProdCost").textContent = formatMoney(prodCost);
+      document.getElementById("repAllExpenses").textContent = formatMoney(expensesTotal);
+      document.getElementById("repGrossProfit").textContent = formatMoney(grossProfit);
+      document.getElementById("repNetProfit").textContent = formatMoney(netProfit);
+
+      const listEl = document.getElementById("txList");
+      if (!transactions.length) {
+        listEl.innerHTML = `<p class="hint">Aucune recette ou dépense enregistrée pour le moment.</p>`;
+      } else {
+        listEl.innerHTML = transactions.map((t) => `
+          <div class="tx-item" data-id="${t.id}">
+            <div>
+              <span class="badge ${t.flow}">${t.flow === "recette" ? "Recette" : "Dépense"}</span>
+              <span class="badge">${t.category}</span>
+              <strong style="margin-left:6px;">${formatMoney(t.amount)}</strong>
+              <div class="hint" style="margin-top:4px;">
+                ${t.date} • ${t.method} • Réf. : ${t.ref} (${t.id})
+              </div>
+            </div>
+              <button type="button" class="danger del-tx-btn">Supprimer</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    document.getElementById("reportDayInput").addEventListener("change", renderAll);
+    document.getElementById("manualProdCostInput").addEventListener("input", renderAll);
+
+    const themeBtn = document.getElementById("themeToggleBtn");
+    function applyTheme(theme) {
+      const isLight = theme === "light";
+      document.body.classList.toggle("light-mode", isLight);
+      themeBtn.textContent = isLight ? "☀️ Thème" : "🌙 Thème";
+      localStorage.setItem(THEME_KEY, isLight ? "light" : "dark");
+    }
+    applyTheme(localStorage.getItem(THEME_KEY) || "dark");
+    themeBtn.addEventListener("click", () => {
+      applyTheme((localStorage.getItem(THEME_KEY) || "dark") === "dark" ? "light" : "dark");
+    });
+
+    populateCategories();
+    document.getElementById("txDate").value = todayISO();
+    document.getElementById("reportDayInput").value = todayISO();
+    renderAll();
+  </script>
+</body>
+</html>
