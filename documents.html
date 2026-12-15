@@ -460,23 +460,69 @@
     </section>
   </div>
 
-  <script>
-    const DOCS_KEY = "tallors_afrique_documents_v1";
-    const CLIENTS_KEY = "tallors_afrique_clients_v1";
-    const THEME_KEY = "tallors_afrique_theme_v1";
+<script type="module">
+  import {
+    saveModuleCloud,
+    loadModuleCloudOnce,
+    subscribeModuleCloud
+  } from "./cloud-sync.js";
 
-    const PREFIX_MAP = {
-      "Devis": "DEV",
-      "Bon de commande": "BDC",
-      "Facture": "FAC",
-      "Reçu de paiement": "REC",
-      "Bon de livraison": "BDL",
-      "Document d'expédition": "EXP",
-      "Relevé client": "REL"
-    };
+  const DOCS_KEY = "tallors_afrique_documents_v1";
+  const CLIENTS_KEY = "tallors_afrique_clients_v1";
+  const THEME_KEY = "tallors_afrique_theme_v1";
+  const MODULE_NAME = "documents";
 
-    let savedDocs = JSON.parse(localStorage.getItem(DOCS_KEY) || "[]");
-    const feedbackMsg = document.getElementById("feedbackMsg");
+  const PREFIX_MAP = {
+    "Devis": "DEV",
+    "Bon de commande": "BDC",
+    "Facture": "FAC",
+    "Reçu de paiement": "REC",
+    "Bon de livraison": "BDL",
+    "Document d'expédition": "EXP",
+    "Relevé client": "REL"
+  };
+
+  let savedDocs = JSON.parse(localStorage.getItem(DOCS_KEY) || "[]");
+  const feedbackMsg = document.getElementById("feedbackMsg");
+
+  async function syncDocsCloud() {
+    localStorage.setItem(DOCS_KEY, JSON.stringify(savedDocs));
+    try {
+      await saveModuleCloud(MODULE_NAME, {
+        savedDocs: savedDocs
+      });
+    } catch (err) {
+      console.error("Erreur sync cloud documents :", err);
+    }
+  }
+
+  async function initCloudDocs() {
+    try {
+      const cloudData = await loadModuleCloudOnce(MODULE_NAME);
+      if (Array.isArray(cloudData?.savedDocs)) {
+        savedDocs = cloudData.savedDocs;
+        localStorage.setItem(DOCS_KEY, JSON.stringify(savedDocs));
+        if (typeof renderSavedDocs === "function") {
+          renderSavedDocs();
+        }
+      }
+    } catch (err) {
+      console.error("Erreur chargement cloud documents :", err);
+    }
+
+    subscribeModuleCloud(MODULE_NAME, (cloudData) => {
+      if (Array.isArray(cloudData?.savedDocs)) {
+        savedDocs = cloudData.savedDocs;
+        localStorage.setItem(DOCS_KEY, JSON.stringify(savedDocs));
+        if (typeof renderSavedDocs === "function") {
+          renderSavedDocs();
+        }
+      }
+    });
+  }
+
+  initCloudDocs();
+
 
     function todayISO() {
       return new Date().toISOString().split("T")[0];
