@@ -436,6 +436,7 @@
   </div>
 
 <script type="module">
+<script type="module">
   import {
     saveModuleCloud,
     loadModuleCloudOnce,
@@ -466,7 +467,7 @@
     "Autres charges"
   ];
 
-  let transactions = JSON.parse(localStorage.getItem(FINANCE_KEY) || "[]");
+  let transactions = safeRead(FINANCE_KEY);
   const feedbackMsg = document.getElementById("feedbackMsg");
 
   function todayISO() {
@@ -478,6 +479,7 @@
   }
 
   function showMsg(text) {
+    if (!feedbackMsg) return;
     feedbackMsg.textContent = text;
     feedbackMsg.className = "msg success";
     feedbackMsg.classList.remove("hidden");
@@ -485,17 +487,24 @@
   }
 
   function populateCategories() {
-    const flow = document.getElementById("txFlow").value;
+    const flowEl = document.getElementById("txFlow");
     const sel = document.getElementById("txCategory");
+    if (!flowEl || !sel) return;
+    const flow = flowEl.value;
     const list = flow === "recette" ? RECETTE_CATS : DEPENSE_CATS;
     sel.innerHTML = list.map((c) => `<option value="${c}">${c}</option>`).join("");
   }
 
-  document.getElementById("txFlow").addEventListener("change", populateCategories);
+  const txFlowEl = document.getElementById("txFlow");
+  if (txFlowEl) {
+    txFlowEl.addEventListener("change", populateCategories);
+  }
+  populateCategories();
 
   function safeRead(key) {
     try {
-      return JSON.parse(localStorage.getItem(key) || "[]");
+      const parsed = JSON.parse(localStorage.getItem(key) || "[]");
+      return Array.isArray(parsed) ? parsed : [];
     } catch {
       return [];
     }
@@ -508,7 +517,9 @@
 
   async function saveTransactions() {
     localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
-    renderAll();
+    if (typeof renderAll === "function") {
+      renderAll();
+    }
     try {
       await saveModuleCloud(MODULE_NAME, {
         transactions: transactions
@@ -524,7 +535,10 @@
       if (Array.isArray(cloudData?.transactions)) {
         transactions = cloudData.transactions;
         localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
-        renderAll();
+        if (typeof renderAll === "function") {
+          renderAll();
+        }
+        populateCategories();
       }
     } catch (err) {
       console.error("Erreur chargement cloud finance :", err);
@@ -534,32 +548,41 @@
       if (Array.isArray(cloudData?.transactions)) {
         transactions = cloudData.transactions;
         localStorage.setItem(FINANCE_KEY, JSON.stringify(transactions));
-        renderAll();
+        if (typeof renderAll === "function") {
+          renderAll();
+        }
+        populateCategories();
       }
     });
   }
 
   initCloudFinance();
 
-    document.getElementById("financeForm").addEventListener("submit", (e) => {
+  const financeForm = document.getElementById("financeForm");
+  if (financeForm) {
+    financeForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const tx = {
         id: "FIN-" + Math.floor(1000 + Math.random() * 9000),
-        flow: document.getElementById("txFlow").value,
-        category: document.getElementById("txCategory").value,
-        method: document.getElementById("txMethod").value,
-        amount: Math.max(1, Number(document.getElementById("txAmount").value) || 1),
-        date: document.getElementById("txDate").value || todayISO(),
-        ref: document.getElementById("txRef").value.trim()
+        flow: document.getElementById("txFlow")?.value || "recette",
+        category: document.getElementById("txCategory")?.value || "",
+        method: document.getElementById("txMethod")?.value || "",
+        amount: Math.max(1, Number(document.getElementById("txAmount")?.value) || 1),
+        date: document.getElementById("txDate")?.value || todayISO(),
+        ref: (document.getElementById("txRef")?.value || "").trim()
       };
 
       transactions.unshift(tx);
       saveTransactions();
-      document.getElementById("txRef").value = "";
+      const refInput = document.getElementById("txRef");
+      if (refInput) refInput.value = "";
       showMsg(`Opération ${tx.id} enregistrée.`);
     });
+  }
 
-    document.getElementById("txList").addEventListener("click", (e) => {
+  const txListEl = document.getElementById("txList");
+  if (txListEl) {
+    txListEl.addEventListener("click", (e) => {
       if (!e.target.classList.contains("del-tx-btn")) return;
       const item = e.target.closest(".tx-item");
       if (!item) return;
@@ -569,6 +592,7 @@
       saveTransactions();
       showMsg("Opération supprimée.");
     });
+  }
 
     function renderAll() {
       const selectedDay = document.getElementById("reportDayInput").value || todayISO();
