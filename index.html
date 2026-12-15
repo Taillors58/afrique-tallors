@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TALLORS AFRIQUE — Tableau de Bord Exécutif</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --blue-deep: #07192f;
+      --blue-royal: #0d2b52;
+      --blue-accent: #1d5fa7;
+      --green-deep: #0b4f3a;
+      --green-emerald: #108a63;
+      --green-light: #25c28d;
+      --gold-dark: #b6862c;
+      --gold-main: #d4af37;
+      --gold-light: #f6df8c;
+      --bg-page: #f4f7fa;
+      --card-bg: #ffffff;
+      --text-main: #0f233c;
+      --text-muted: #5a6d85;
+      --border-soft: rgba(212, 175, 55, 0.28);
+      --shadow-card: 0 10px 28px rgba(7, 25, 47, 0.07);
+      --shadow-gold: 0 6px 20px rgba(212, 175, 55, 0.25);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding-bottom: 50px;
+    }
+
+    /* ================= EN-TÊTE GRAPHIQUE PRESTIGE ================= */
+    .hero-header {
+      position: relative;
+      background: linear-gradient(135deg, var(--blue-deep) 0%, var(--blue-royal) 52%, var(--green-deep) 100%);
+      color: #ffffff;
+      padding: 36px 20px 44px;
+      overflow: hidden;
+      border-bottom: 3px solid var(--gold-main);
+      box-shadow: 0 12px 32px rgba(7, 25, 47, 0.25);
+    }
+
+    .hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 540px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(16, 138, 99, 0.08) 55%, transparent 75%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(246, 223, 140, 0.45);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 800;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg, #f6df8c 0%, #d4af37 45%, #fff3c4 75%, #c8962e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.25);
+      margin-bottom: 6px;
+    }
+
+    .brand-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 6px 0 10px;
+    }
+
+    .brand-divider span {
+      width: 65px;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+    }
+
+    .brand-divider i {
+      width: 8px;
+      height: 8px;
+      background: var(--gold-light);
+      transform: rotate(45deg);
+      display: inline-block;
+      box-shadow: 0 0 10px var(--gold-main);
+    }
+
+    .brand-subtitle {
+      color: #d9e6f2;
+      font-size: 0.95rem;
+      font-weight: 400;
+      max-width: 640px;
+    }
+
+    .sync-status {
+      margin-top: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.78rem;
+      color: #b8f2dc;
+      background: rgba(11, 79, 58, 0.55);
+      border: 1px solid rgba(37, 194, 141, 0.35);
+      padding: 4px 12px;
+      border-radius: 20px;
+    }
+
+    .sync-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-light);
+      box-shadow: 0 0 8px var(--green-light);
+    }
+
+    /* ================= BARRE DE CONTRÔLE & BOUTONS CHICS ================= */
+    .container {
+      max-width: 1320px;
+      margin: -22px auto 0;
+      padding: 0 18px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .control-bar {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 16px 20px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .period-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .period-label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      margin-right: 6px;
+    }
+
+    .btn-period {
+      border: 1px solid #d5dfec;
+      background: #f8fafc;
+      color: var(--blue-royal);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .btn-period:hover {
+      border-color: var(--gold-main);
+      background: #fffdf5;
+      transform: translateY(-1px);
+    }
+
+    .btn-period.active {
+      background: linear-gradient(135deg, var(--blue-royal), var(--blue-accent));
+      color: #ffffff;
+      border-color: var(--gold-main);
+      box-shadow: 0 4px 14px rgba(13, 43, 82, 0.28);
+    }
+
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-chic {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.2px;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5c158 0%, #b6862c 100%);
+      color: #07192f;
+      box-shadow: var(--shadow-gold);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, var(--green-emerald) 0%, var(--green-deep) 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(16, 138, 99, 0.25);
+    }
+
+    .btn-emerald:hover {
+      filter: brightness(1.08);
+      transform: translateY(-2px);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--blue-accent) 0%, var(--blue-deep) 100%);
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      box-shadow: 0 6px 18px rgba(7, 25, 47, 0.2);
+    }
+
+    .btn-blue:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+    }
+
+    /* ================= TITRES DE SECTIONS ================= */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 26px 0 14px;
+    }
+
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--blue-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 5px;
+      height: 20px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--gold-main), var(--green-emerald));
+    }
+
+    .period-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--green-deep);
+      background: #e6f6f0;
+      padding: 4px 12px;
+      border-radius: 20px;
+      border: 1px solid rgba(16, 138, 99, 0.25);
+    }
+
+    /* ================= GRILLES KPI ================= */
+    .grid-finance {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+
+    .kpi-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e6ecf5;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-3px);
+    }
+
+    .kpi-card.gold-accent {
+      border-top: 4px solid var(--gold-main);
+      background: linear-gradient(180deg, #fffdf7 0%, #ffffff 45%);
+    }
+
+    .kpi-card.green-accent {
+      border-top: 4px solid var(--green-emerald);
+      background: linear-gradient(180deg, #f5fcf9 0%, #ffffff 45%);
+    }
+
+    .kpi-card.blue-accent {
+      border-top: 4px solid var(--blue-accent);
+      background: linear-gradient(180deg, #f4f8fd 0%, #ffffff 45%);
+    }
+
+    .kpi-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .kpi-label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .kpi-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .icon-gold { background: rgba(212, 175, 55, 0.16); color: var(--gold-dark); }
+    .icon-green { background: rgba(16, 138, 99, 0.14); color: var(--green-deep); }
+    .icon-blue { background: rgba(29, 95, 167, 0.14); color: var(--blue-royal); }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-bottom: 4px;
+    }
+
+    .kpi-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-positive {
+      color: var(--green-deep);
+      background: #dcfce7;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    .badge-negative {
+      color: #991b1b;
+      background: #fee2e2;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.76rem;
+    }
+
+    /* ================= STATUTS DES COMMANDES ================= */
+    .grid-orders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .order-box {
+      background: var(--card-bg);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow-card);
+      border-left: 4px solid var(--blue-accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .order-box.status-recue { border-left-color: var(--blue-accent); }
+    .order-box.status-attente { border-left-color: var(--gold-main); }
+    .order-box.status-production { border-left-color: #0284c7; }
+    .order-box.status-terminee { border-left-color: var(--green-emerald); }
+    .order-box.status-livree { border-left-color: var(--green-deep); background: linear-gradient(135deg, #ffffff 70%, #eefaf5 100%); }
+
+    .order-box span {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .order-box strong {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-top: 6px;
+    }
+
+    /* ================= INVENTAIRE & RÉSEAU ================= */
+    .grid-2col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .panel-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow-card);
+      border: 1px solid #e6ecf5;
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .mini-item {
+      background: #f8fafd;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .mini-item .num {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--blue-royal);
+    }
+
+    .mini-item .lbl {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* ================= ACTIVITÉS COLLABORATEURS & GRAPHIQUE ================= */
+    .activity-list {
+      list-style: none;
+      margin-top: 12px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid #edf2f7;
+    }
+
+    .activity-item:last-child {
+      border-bottom: none;
+    }
+
+    .act-user {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--blue-royal);
+    }
+
+    .act-desc {
+      font-size: 0.84rem;
+      color: var(--text-main);
+    }
+
+    .act-time {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+      background: #f1f5f9;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .finance-bar-wrap {
+      margin-top: 18px;
+    }
+
+    .finance-bar {
+      height: 14px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-rev { background: linear-gradient(90deg, var(--green-emerald), var(--green-light)); transition: width 0.4s ease; }
+    .bar-exp { background: linear-gradient(90deg, var(--gold-dark), var(--gold-main)); transition: width 0.4s ease; }
+
+    .bar-legend {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      margin-top: 8px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* ================= MODALE DE SAISIE ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 25, 47, 0.65);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #ffffff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 18px;
+      padding: 24px;
+      border-top: 5px solid var(--gold-main);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-deep);
+      margin-bottom: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--blue-royal);
+      margin-bottom: 5px;
+    }
+
+    .form-group input, .form-group select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: var(--gold-main);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .btn-cancel {
+      background: #e2e8f0;
+      color: #334155;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- EN-TÊTE GRAPHIQUE CHIC -->
+  <header class="hero-header">
+    <canvas id="heroCanvas" class="hero-canvas"></canvas>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="brand-badge">Pilotage Exécutif &amp; Haute Couture</div>
+      <h1 class="brand-title">TALLORS AFRIQUE</h1>
+      <div class="brand-divider">
+        <span></span><i></i><span></span>
+      </div>
+      <p class="brand-subtitle">Vision générale actualisée — Production textile, stocks, finances et performance des équipes</p>
+      <div class="sync-status">
+        <span class="sync-dot" id="syncDot"></span>
+        <span id="syncText">Connexion Firebase (tundjii-designs)...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- BARRE DE FILTRES TEMPORELS & BOUTONS D'ACTION -->
+    <div class="control-bar">
+      <div class="period-group">
+        <span class="period-label">Période :</span>
+        <button class="btn-period" data-period="daily">Quotidienne</button>
+        <button class="btn-period" data-period="weekly">Hebdomadaire</button>
+        <button class="btn-period active" data-period="monthly">Mensuelle</button>
+        <button class="btn-period" data-period="yearly">Annuelle</button>
+      </div>
+
+      <div class="action-buttons">
+        <button class="btn-chic btn-gold" onclick="openModal('transaction')">+ Commande / Finance</button>
+        <button class="btn-chic btn-emerald" onclick="openModal('stock')">+ Modèle &amp; Stock</button>
+        <button class="btn-chic btn-blue" onclick="openModal('network')">+ Réseau / Activité</button>
+      </div>
+    </div>
+
+    <!-- 1. INDICATEURS FINANCIERS CALCULÉS AUTOMATIQUEMENT -->
+    <div class="section-header">
+      <h2 class="section-title">Performance Financière &amp; Calcul Automatique</h2>
+      <span class="period-tag" id="currentPeriodLabel">Vue Mensuelle</span>
+    </div>
+
+    <section class="grid-finance">
+      <div class="kpi-card gold-accent">
+        <div class="kpi-top">
+          <span class="kpi-label">Chiffre d'Affaires</span>
+          <div class="kpi-icon icon-gold">FCFA</div>
+        </div>
+        <div class="kpi-value" id="kpiRevenue">0 FCFA</div>
+        <div class="kpi-sub">Total des ventes encaissées sur la période</div>
+      </div>
+
+      <div class="kpi-card blue-accent">
+        <div class="kpi-top">
+          <span class="kpi-label">Dépenses Totales</span>
+          <div class="kpi-icon icon-blue">−</div>
+        </div>
+        <div class="kpi-value" id="kpiExpenses">0 FCFA</div>
+        <div class="kpi-sub">Matières premières, atelier &amp; charges</div>
+      </div>
+
+      <div class="kpi-card green-accent">
+        <div class="kpi-top">
+          <span class="kpi-label">Bénéfice Estimé</span>
+          <div class="kpi-icon icon-green">≈</div>
+        </div>
+        <div class="kpi-value" id="kpiProfit">0 FCFA</div>
+        <div class="kpi-sub">
+          <span id="profitMarginBadge" class="badge-positive">Marge : 0%</span>
+          <span>Calcul automatique (CA − Dépenses)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SUIVI DES COMMANDES -->
+    <div class="section-header">
+      <h2 class="section-title">État des Commandes</h2>
+      <span class="period-tag" id="totalOrdersBadge">0 commande(s)</span>
+    </div>
+
+    <section class="grid-orders">
+      <div class="order-box status-recue">
+        <span>Commandes Reçues</span>
+        <strong id="ordRecue">0</strong>
+      </div>
+      <div class="order-box status-attente">
+        <span>En Attente</span>
+        <strong id="ordAttente">0</strong>
+      </div>
+      <div class="order-box status-production">
+        <span>En Production</span>
+        <strong id="ordProduction">0</strong>
+      </div>
+      <div class="order-box status-terminee">
+        <span>Terminées</span>
+        <strong id="ordTerminee">0</strong>
+      </div>
+      <div class="order-box status-livree">
+        <span>Livrées</span>
+        <strong id="ordLivree">0</strong>
+      </div>
+    </section>
+
+    <!-- 3. STOCKS & ÉCOSYSTÈME COMMERCIAL -->
+    <div class="section-header">
+      <h2 class="section-title">Catalogue, Stocks &amp; Écosystème Commercial</h2>
+    </div>
+
+    <section class="grid-2col">
+      <div class="panel-card">
+        <h3 style="font-size:0.98rem; color:var(--blue-deep);">Inventaire &amp; Collections</h3>
+        <div class="mini-stats">
+          <div class="mini-item">
+            <div class="num" id="statModels">0</div>
+            <div class="lbl">Total Modèles</div>
+          </div>
+          <div class="mini-item">
+            <div class="num" style="color:var(--green-deep);" id="statStockQty">0</div>
+            <div class="lbl">Vêtements en Stock</div>
+          </div>
+        </div>
+        <div class="finance-bar-wrap">
+          <div class="finance-bar">
+            <div class="bar-rev" id="barRev" style="width: 70%;"></div>
+            <div class="bar-exp" id="barExp" style="width: 30%;"></div>
+          </div>
+          <div class="bar-legend">
+            <span style="color:var(--green-deep);">● Revenus</span>
+            <span style="color:var(--gold-dark);">● Dépenses</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <h3 style="font-size:0.98rem; color:var(--blue-deep);">Clients, Grossistes &amp; Partenaires</h3>
+        <div class="mini-stats">
+          <div class="mini-item">
+            <div class="num" id="statClients">0</div>
+            <div class="lbl">Clients</div>
+          </div>
+          <div class="mini-item">
+            <div class="num" style="color:var(--gold-dark);" id="statGrossistes">0</div>
+            <div class="lbl">Grossistes</div>
+          </div>
+          <div class="mini-item">
+            <div class="num" style="color:var(--green-deep);" id="statPartenaires">0</div>
+            <div class="lbl">Partenaires</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ACTIVITÉS DES COLLABORATEURS -->
+    <div class="section-header">
+      <h2 class="section-title">Activités Récentes des Collaborateurs</h2>
+    </div>
+
+    <section class="panel-card">
+      <ul class="activity-list" id="activityList">
+        <li class="activity-item">
+          <div>
+            <div class="act-user">Chargement...</div>
+            <div class="act-desc">Synchronisation des journaux d'activité</div>
+          </div>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- MODALE D'AJOUT RAPIDE -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-box">
+      <h3 class="modal-title" id="modalTitle">Ajouter une opération</h3>
+      <form id="quickForm">
+        <input type="hidden" id="formCategory" />
+        <div id="dynamicFields"></div>
+        <div class="modal-actions">
+          <button type="button" class="btn-chic btn-cancel" onclick="closeModal()">Annuler</button>
+          <button type="submit" class="btn-chic btn-gold">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ANIMATION GRAPHIQUE DE L'EN-TÊTE -->
+  <script>
+    (function initHeaderGraphic() {
+      const canvas = document.getElementById('heroCanvas');
+      const ctx = canvas.getContext('2d');
+      let width, height, particles = [], t = 0;
+
+      function resize() {
+        width = canvas.width = canvas.offsetWidth;
+        height = canvas.height = canvas.offsetHeight;
+        particles = Array.from({ length: 34 }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2.2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          color: Math.random() > 0.4 ? 'rgba(246, 223, 140, 0.55)' : 'rgba(37, 194, 141, 0.45)'
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        t += 0.015;
+
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          ctx.strokeStyle = i === 0 ? 'rgba(212, 175, 55, 0.24)' : 'rgba(37, 194, 141, 0.16)';
+          ctx.lineWidth = 1.4;
+          for (let x = 0; x <= width; x += 18) {
+            const y = height * (0.45 + i * 0.16) + Math.sin(x * 0.004 + t + i) * 22;
+            if (x === 0) ctx.moveTo(x, y);
+            else ctx.lineTo(x, y);
+          }
+          ctx.stroke();
+        }
+
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > width) p.vx *= -1;
+          if (p.y < 0 || p.y > height) p.vy *= -1;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        });
+
+        requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+  </script>
+
+  <!-- LOGIQUE FIREBASE & CALCULS AUTOMATIQUES -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, onSnapshot, query, orderBy, serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBSvzpNH6iCXt3VHKeVg_BpHJo6LcjYSUo",
+      authDomain: "tundjii-designs.firebaseapp.com",
+      projectId: "tundjii-designs",
+      storageBucket: "tundjii-designs.firebasestorage.app",
+      messagingSenderId: "11032456680",
+      appId: "1:11032456680:web:2ea59724c4c1535885c85d"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    let activePeriod = 'monthly';
+
+    const demoRecords = [
+      { type: 'commande', status: 'livree', amount: 450000, expense: 160000, date: new Date().toISOString() },
+      { type: 'commande', status: 'terminee', amount: 320000, expense: 110000, date: new Date().toISOString() },
+      { type: 'commande', status: 'production', amount: 280000, expense: 95000, date: new Date().toISOString() },
+      { type: 'commande', status: 'attente', amount: 150000, expense: 40000, date: new Date().toISOString() },
+      { type: 'commande', status: 'recue', amount: 210000, expense: 70000, date: new Date().toISOString() }
+    ];
+
+    let liveTransactions = [];
+    let liveStock = { models: 28, quantity: 415 };
+    let liveNetwork = { clients: 142, grossistes: 18, partenaires: 9 };
+    let liveActivities = [
+      { user: 'Amina K. (Atelier)', action: 'Validation de 15 ensembles Bazin Royal — Commande #104', time: "Aujourd'hui, 14:20" },
+      { user: 'Koffi M. (Logistique)', action: 'Expédition lot grossiste Porto-Novo (40 pièces)', time: "Aujourd'hui, 11:05" },
+      { user: 'Sèna D. (Comptabilité)', action: 'Enregistrement règlement client & mise à jour stock', time: 'Hier, 17:45' }
+    ];
+
+    function isWithinPeriod(isoDate, period) {
+      const d = new Date(isoDate);
+      const now = new Date();
+      const diffMs = now - d;
+      const diffDays = diffMs / (1000 * 60 * 60 * 24);
+
+      if (period === 'daily') return d.toDateString() === now.toDateString();
+      if (period === 'weekly') return diffDays <= 7;
+      if (period === 'monthly') return d.getMonth() === now.getMonth() && d.getFullYear() === now.getFullYear();
+      if (period === 'yearly') return d.getFullYear() === now.getFullYear();
+      return true;
+    }
+
+    function formatMoney(val) {
+      return new Intl.NumberFormat('fr-FR').format(Math.round(val)) + ' FCFA';
+    }
+
+    function recalculateDashboard() {
+      const source = liveTransactions.length > 0 ? liveTransactions : demoRecords;
+      const filtered = source.filter(item => isWithinPeriod(item.date, activePeriod));
+
+      let revenue = 0;
+      let expenses = 0;
+      const counts = { recue: 0, attente: 0, production: 0, terminee: 0, livree: 0 };
+
+      filtered.forEach(item => {
+        revenue += Number(item.amount || 0);
+        expenses += Number(item.expense || 0);
+        if (item.status && counts.hasOwnProperty(item.status)) {
+          counts[item.status]++;
+        }
+      });
+
+      const profit = revenue - expenses;
+      const margin = revenue > 0 ? ((profit / revenue) * 100).toFixed(1) : 0;
+      const totalOrders = Object.values(counts).reduce((a, b) => a + b, 0);
+
+      document.getElementById('kpiRevenue').textContent = formatMoney(revenue);
+      document.getElementById('kpiExpenses').textContent = formatMoney(expenses);
+      document.getElementById('kpiProfit').textContent = formatMoney(profit);
+
+      const badge = document.getElementById('profitMarginBadge');
+      badge.textContent = `Marge : ${margin}%`;
+      badge.className = profit >= 0 ? 'badge-positive' : 'badge-negative';
+
+      document.getElementById('ordRecue').textContent = counts.recue;
+      document.getElementById('ordAttente').textContent = counts.attente;
+      document.getElementById('ordProduction').textContent = counts.production;
+      document.getElementById('ordTerminee').textContent = counts.terminee;
+      document.getElementById('ordLivree').textContent = counts.livree;
+      document.getElementById('totalOrdersBadge').textContent = `${totalOrders} commande(s)`;
+
+      const totalFlow = revenue + expenses;
+      const revPct = totalFlow > 0 ? (revenue / totalFlow) * 100 : 50;
+      const expPct = totalFlow > 0 ? (expenses / totalFlow) * 100 : 50;
+      document.getElementById('barRev').style.width = `${revPct}%`;
+      document.getElementById('barExp').style.width = `${expPct}%`;
+
+      document.getElementById('statModels').textContent = liveStock.models;
+      document.getElementById('statStockQty').textContent = liveStock.quantity;
+      document.getElementById('statClients').textContent = liveNetwork.clients;
+      document.getElementById('statGrossistes').textContent = liveNetwork.grossistes;
+      document.getElementById('statPartenaires').textContent = liveNetwork.partenaires;
+
+      const listEl = document.getElementById('activityList');
+      listEl.innerHTML = liveActivities.map(act => `
+        <li class="activity-item">
+          <div>
+            <div class="act-user">${act.user}</div>
+            <div class="act-desc">${act.action}</div>
+          </div>
+          <span class="act-time">${act.time}</span>
+        </li>
+      `).join('');
+    }
+
+    try {
+      onSnapshot(collection(db, 'tallors_transactions'), (snap) => {
+        liveTransactions = snap.docs.map(d => d.data());
+        document.getElementById('syncText').textContent = 'Connecté en direct • Firebase (tundjii-designs)';
+        recalculateDashboard();
+      }, () => {
+        document.getElementById('syncText').textContent = 'Mode aperçu actif (vérifiez les règles Firestore)';
+        recalculateDashboard();
+      });
+
+      onSnapshot(collection(db, 'tallors_stock'), (snap) => {
+        if (!snap.empty) {
+          let m = 0, q = 0;
+          snap.forEach(d => { m += Number(d.data().models || 0); q += Number(d.data().quantity || 0); });
+          liveStock = { models: m, quantity: q };
+          recalculateDashboard();
+        }
+      });
+
+      onSnapshot(collection(db, 'tallors_network'), (snap) => {
+        if (!snap.empty) {
+          let c = 0, g = 0, p = 0;
+          snap.forEach(d => {
+            c += Number(d.data().clients || 0);
+            g += Number(d.data().grossistes || 0);
+            p += Number(d.data().partenaires || 0);
+          });
+          liveNetwork = { clients: c, grossistes: g, partenaires: p };
+          recalculateDashboard();
+        }
+      });
+
+      onSnapshot(query(collection(db, 'tallors_activities'), orderBy('createdAt', 'desc')), (snap) => {
+        if (!snap.empty) {
+          liveActivities = snap.docs.map(d => d.data());
+          recalculateDashboard();
+        }
+      });
+    } catch (e) {
+      recalculateDashboard();
+    }
+
+    const periodNames = {
+      daily: 'Vue Quotidienne',
+      weekly: 'Vue Hebdomadaire',
+      monthly: 'Vue Mensuelle',
+      yearly: 'Vue Annuelle'
+    };
+
+    document.querySelectorAll('.btn-period').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-period').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activePeriod = btn.dataset.period;
+        document.getElementById('currentPeriodLabel').textContent = periodNames[activePeriod];
+        recalculateDashboard();
+      });
+    });
+
+    window.openModal = function(category) {
+      const backdrop = document.getElementById('modalBackdrop');
+      const fields = document.getElementById('dynamicFields');
+      const title = document.getElementById('modalTitle');
+      document.getElementById('formCategory').value = category;
+
+      if (category === 'transaction') {
+        title.textContent = 'Nouvelle Commande / Opération Financière';
+        fields.innerHTML = `
+          <div class="form-group">
+            <label>Statut de la commande</label>
+            <select id="fStatus">
+              <option value="recue">Reçue</option>
+              <option value="attente">En attente</option>
+              <option value="production">En production</option>
+              <option value="terminee">Terminée</option>
+              <option value="livree">Livrée</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Chiffre d'affaires / Montant vente (FCFA)</label>
+            <input type="number" id="fAmount" placeholder="Ex: 150000" required />
+          </div>
+          <div class="form-group">
+            <label>Dépenses associées (FCFA)</label>
+            <input type="number" id="fExpense" placeholder="Ex: 55000" value="0" required />
+          </div>
+        `;
+      } else if (category === 'stock') {
+        title.textContent = 'Mise à jour Modèles & Stock';
+        fields.innerHTML = `
+          <div class="form-group">
+            <label>Nombre de nouveaux modèles ajoutés</label>
+            <input type="number" id="fModels" placeholder="Ex: 3" value="1" required />
+          </div>
+          <div class="form-group">
+            <label>Quantité de vêtements ajoutée en stock</label>
+            <input type="number" id="fQty" placeholder="Ex: 50" required />
+          </div>
+        `;
+      } else {
+        title.textContent = 'Réseau Commercial & Activité Collaborateur';
+        fields.innerHTML = `
+          <div class="form-group">
+            <label>Nom du collaborateur</label>
+            <input type="text" id="fUser" placeholder="Ex: Marc A. (Commercial)" required />
+          </div>
+          <div class="form-group">
+            <label>Description de l'activité</label>
+            <input type="text" id="fAction" placeholder="Ex: Signature nouveau grossiste" required />
+          </div>
+          <div class="form-group">
+            <label>Nouveaux Clients / Grossistes / Partenaires</label>
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+              <input type="number" id="fClients" placeholder="Clients" value="0" />
+              <input type="number" id="fGrossistes" placeholder="Grossistes" value="0" />
+              <input type="number" id="fPartenaires" placeholder="Partenaires" value="0" />
+            </div>
+          </div>
+        `;
+      }
+      backdrop.classList.add('open');
+    };
+
+    window.closeModal = function() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    };
+
+    document.getElementById('quickForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const cat = document.getElementById('formCategory').value;
+
+      if (cat === 'transaction') {
+        await addDoc(collection(db, 'tallors_transactions'), {
+          type: 'commande',
+          status: document.getElementById('fStatus').value,
+          amount: Number(document.getElementById('fAmount').value),
+          expense: Number(document.getElementById('fExpense').value),
+          date: new Date().toISOString()
+        });
+      } else if (cat === 'stock') {
+        await addDoc(collection(db, 'tallors_stock'), {
+          models: Number(document.getElementById('fModels').value),
+          quantity: Number(document.getElementById('fQty').value),
+          createdAt: serverTimestamp()
+        });
+      } else {
+        const c = Number(document.getElementById('fClients').value || 0);
+        const g = Number(document.getElementById('fGrossistes').value || 0);
+        const p = Number(document.getElementById('fPartenaires').value || 0);
+        if (c || g || p) {
+          await addDoc(collection(db, 'tallors_network'), { clients: c, grossistes: g, partenaires: p });
+        }
+        await addDoc(collection(db, 'tallors_activities'), {
+          user: document.getElementById('fUser').value,
+          action: document.getElementById('fAction').value,
+          time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }),
+          createdAt: serverTimestamp()
+        });
+      }
+
+      closeModal();
+    });
+
+    recalculateDashboard();
+  </script>
+</body>
+</html>
